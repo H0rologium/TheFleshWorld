@@ -9,6 +9,7 @@ using Verse.Sound;
 
 namespace TheFlesh
 {
+    [StaticConstructorOnStartup]
     public class Building_HemogenExtractor : Building
     {
         public CompFacility FacilityComp

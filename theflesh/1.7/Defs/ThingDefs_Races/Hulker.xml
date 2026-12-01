@@ -8,8 +8,8 @@
             <MoveSpeed>2.11</MoveSpeed>
             <MinimumContainmentStrength>100</MinimumContainmentStrength>
             <ToxicResistance>0.8</ToxicResistance>
-            <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
-            <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+            <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
         </statBases>
         <race>
             <body>tfBodyFleshHulk</body>

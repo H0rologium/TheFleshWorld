@@ -10,7 +10,7 @@ namespace TheFlesh
         private static readonly IntRange FingerCount = new IntRange(0, 1);
         private static readonly IntRange BloodFilthCountRange = new IntRange(1, 2);
         private float totalHulkDamageTaken;
-        private const int SpawnDmgThreshHoldIncrements = 50;
+        private const int SpawnDmgThreshHoldIncrements = 250;
         #endregion
 
         public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
@@ -25,7 +25,7 @@ namespace TheFlesh
                 RimWorld.Faction fac = this.parent.Faction;
                 PawnGenerationContext ctx = PawnGenerationContext.NonPlayer;
                 if (randomFingerInRange > 0) SpawnMinions(randomFingerInRange, PawnKindDefOf.Fingerspike,fac,ctx);
-                if (randomSpikeInRange > 0) SpawnMinions(randomSpikeInRange, InternalDefOf.tfFleshHulk,fac,ctx);
+                if (randomSpikeInRange > 0) SpawnMinions(randomSpikeInRange, InternalDefOf.tfSpiker, fac,ctx);
                 FleshbeastUtility.MeatSplatter(CompFleshHulk.BloodFilthCountRange.RandomInRange, this.parent.PositionHeld, this.parent.MapHeld, FleshbeastUtility.MeatExplosionSize.Small);
                 FilthMaker.TryMakeFilth(this.parent.PositionHeld, this.parent.MapHeld, ThingDefOf.Filth_TwistedFlesh, 1, FilthSourceFlags.None, true);
             }

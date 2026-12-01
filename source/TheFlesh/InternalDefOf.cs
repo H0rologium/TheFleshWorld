@@ -26,6 +26,7 @@ namespace TheFlesh
         public static PawnKindDef tfBloater;
         public static PawnKindDef tfPolymeri;
         public static PawnKindDef tfFleshHulk;
+        public static PawnKindDef tfSpiker;
 
         public static GameConditionDef GCFleshDayBreak;
         public static GameConditionDef FleshDayBreak_Onset;

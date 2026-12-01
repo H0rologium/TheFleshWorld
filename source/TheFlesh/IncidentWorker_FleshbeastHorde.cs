@@ -53,8 +53,7 @@ namespace TheFlesh
             }
             base.SendStandardLetter(this.def.letterLabel, (spawnThings.Count > 1) ? this.def.letterTextPlural : this.def.letterText, this.def.letterDef, parms, spawnThings, Array.Empty<NamedArgument>());
             Find.TickManager.slower.SignalForceNormalSpeedShort();
-            //LordMaker.MakeNewLord(parms.faction, this.GenerateLordJob(X, Y), map, spawnThings);
-            return base.TryExecuteWorker(parms);
+            return true;
         }
     }
 }
