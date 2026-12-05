@@ -14,6 +14,8 @@ namespace TheFlesh
         public static ThingDef tfMindPitGate;
         public static ThingDef tfMechaniteSerum;
         public static ThingDef DyingFleshMind;
+        public static ThingDef tfFleshClusterCore;
+        public static ThingDef FleshClusterSpawner;
 
         public static FactionDef SWBioDivision;
 

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <IncidentDef>
+        <defName>tfSuddenInfection</defName>
+        <label>Twisted Mechanite Infection</label>
+        <workerClass>TheFlesh.IncidentWorker_SurpriseInfection</workerClass>
+        <category>Misc</category>
+        <baseChance>0.1</baseChance>
+        <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+        <requireColonistsPresent>True</requireColonistsPresent>
+        <earliestDay>30</earliestDay>
+        <minPopulation>4</minPopulation>
+        <tale>IllnessRevealed</tale>
+        <targetTags>
+            <li>Map_PlayerHome</li>
+            <li>Map_TempIncident</li>
+            <li>Map_Misc</li>
+            <li>Map_RaidBeacon</li>
+            <li>Caravan</li>
+        </targetTags>
+    </IncidentDef>
+
+    <IncidentDef>
+        <defName>tfFakeVisitorGroup</defName>
+        <label>visitor group</label>
+        <targetTags>
+            <li>Map_PlayerHome</li>
+        </targetTags>
+        <workerClass>TheFlesh.IncidentWorker_tfFakeVisitorGroup</workerClass>
+        <category>FactionArrival</category>
+        <baseChance>1.6</baseChance>
+        <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+        <pointsScaleable>true</pointsScaleable>
+        <requireColonistsPresent>True</requireColonistsPresent>
+    </IncidentDef>
+
+</Defs>

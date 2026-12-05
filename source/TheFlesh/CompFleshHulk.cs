@@ -10,7 +10,7 @@ namespace TheFlesh
         private static readonly IntRange FingerCount = new IntRange(0, 1);
         private static readonly IntRange BloodFilthCountRange = new IntRange(1, 2);
         private float totalHulkDamageTaken;
-        private const int SpawnDmgThreshHoldIncrements = 250;
+        private const int SpawnDmgThreshHoldIncrements = 300;
         #endregion
 
         public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)

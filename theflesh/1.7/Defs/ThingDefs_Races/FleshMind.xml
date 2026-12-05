@@ -90,7 +90,7 @@
         <simpleAnimalLabel>Flesh Mind</simpleAnimalLabel>
       </li>
       <li Class="CompProperties_Shield">
-        <energyLossPerDamage>0.03</energyLossPerDamage>
+        <energyLossPerDamage>0.04</energyLossPerDamage>
         <energyOnReset>0.5</energyOnReset>
         <minDrawSize>3</minDrawSize>
         <maxDrawSize>6</maxDrawSize>

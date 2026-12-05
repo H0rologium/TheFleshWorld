@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!--Core Building-->
+    <ThingDef>
+        <defName>FleshClusterSpawner</defName>
+        <label>massive organism emergence</label>
+        <description>Something is digging up from the ground here.</description>
+        <thingClass>BuildingGroundSpawner</thingClass>
+        <destroyable>false</destroyable>
+        <holdsRoof>true</holdsRoof>
+        <selectable>true</selectable>
+        <tickerType>Normal</tickerType>
+        <useHitPoints>false</useHitPoints>
+        <drawerType>RealtimeOnly</drawerType>
+        <size>(8, 8)</size>
+        <uiIconPath>UI/Icons/UndergroundEmergence</uiIconPath>
+        <building>
+            <groundSpawnerSustainedEffecter>EmergencePointSustained8X8</groundSpawnerSustainedEffecter>
+            <groundSpawnerCompleteEffecter>EmergencePointComplete8X8</groundSpawnerCompleteEffecter>
+            <groundSpawnerThingToSpawn>tfFleshClusterCore</groundSpawnerThingToSpawn>
+            <groundSpawnerSpawnDelay>4000~8000</groundSpawnerSpawnDelay>
+            <groundSpawnerDestroyAdjacent>true</groundSpawnerDestroyAdjacent>
+            <groundSpawnerSustainerSound>PitGateOpening</groundSpawnerSustainerSound>
+            <groundSpawnerLetterLabel>Organism Arrival</groundSpawnerLetterLabel>
+            <groundSpawnerLetterText>The shifting terrain has fallen into the depths below, forming a massive hole.\n\nOut of the hole, a large organism has climbed from the depths of the planet. It appears to be some sort of living structure, likely utilizing twisted mechanites to propogate.</groundSpawnerLetterText>
+        </building>
+    </ThingDef>
+    <ThingDef ParentName="BuildingNaturalBase">
+        <defName>tfFleshClusterCore</defName>
+        <label>Massive Organism Core</label>
+        <description>A writing, living mass of twisted flesh and mutated bodies. It is large enough that it can barely move on its own, classifying it primarily as a living structure.\n\nIt seems to be able to convert most natural resources into more of its mass using twisted mechanites, giving it very strong propagation capabilities.</description>
+        <thingClass>TheFlesh.tfBuilding_FleshmassCore</thingClass>
+        <category>Building</category>
+        <size>(4,4)</size>
+        <graphicData>
+            <texPath>Things/Building/FleshCluster/ClusterCore</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>2</drawSize>
+        </graphicData>
+        <useHitPoints>true</useHitPoints>
+        <tickerType>Normal</tickerType>
+        <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+        <altitudeLayer>Building</altitudeLayer>
+        <passability>Impassable</passability>
+        <blockWind>true</blockWind>
+        <fillPercent>0.75</fillPercent>
+        <rotatable>false</rotatable>
+        <soundImpactDefault>Fleshmass_Damaged</soundImpactDefault>
+        <statBases>
+            <Beauty>-40</Beauty>
+            <MaxHitPoints>3000</MaxHitPoints>
+            <Flammability>0.0</Flammability>
+        </statBases>
+        <building>
+            <isInert>true</isInert>
+            <claimable>false</claimable>
+            <canBuildNonEdificesUnder>false</canBuildNonEdificesUnder>
+            <deconstructible>false</deconstructible>
+        </building>
+        <killedLeavingsRanges>
+            <Meat_Twisted>150~300</Meat_Twisted>
+            <Bioferrite>40~120</Bioferrite>
+            <Shard>1~3</Shard>
+        </killedLeavingsRanges>
+        <forceLeavingsAllowed>true</forceLeavingsAllowed>
+        <comps>
+            <li Class="CompProperties_DestroyNearbyPlantsOnSpawn">
+                <radius>8</radius>
+            </li>
+            <li Class="CompProperties_LeaveFilthOnDestroyed">
+                <filthDef>Filth_LooseGround</filthDef>
+                <thickness>3</thickness>
+            </li>
+            <li Class="CompProperties_SelfhealHitpoints">
+                <ticksPerHeal>600</ticksPerHeal> <!-- 60k ticks = 1 day -->
+            </li>
+            <li Class="TheFlesh.CompProperties.CompProperties_FleshClusterCore">
+                <ticksUntilPropagation>6000</ticksUntilPropagation>
+            </li>
+        </comps>
+    </ThingDef>
+</Defs>

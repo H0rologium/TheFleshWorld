@@ -16,7 +16,7 @@ namespace TheFlesh
             }
             Map map = (Map)parms.target;
             Pawn pawn;
-            return this.TryFindRandomAnimal(map, out pawn);
+            return map.mapPawns.AllPawnsSpawned.Count > 0;
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
