@@ -32,14 +32,14 @@
     <TFHGEEjectHemogenDesc>Eject all full hemogen packs onto the ground</TFHGEEjectHemogenDesc>
     <TFClusterLetterLabel>Massive Organism Emergence</TFClusterLetterLabel>
     <TFClusterLetterText>There's been some sort of tremor. Some sort of rumble. You've heard it, even this far away. Something REALLY big is digging its way up towards the surface!</TFClusterLetterText>
-    <TFCoreTierLBL>Current Organism Tier:</TFCoreTierLBL>
-    <TFCorePropLBL>Organism propagation occurs in:</TFCorePropLBL>
+    <TFCoreTierLBL>Current Organism Tier: {0}</TFCoreTierLBL>
+    <TFCorePropLBL>Organism propagation occurs in: {0}</TFCorePropLBL>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>
     <TFMS_Surprises>Sometimes someone can show up and be hiding a dangerous secret. Does not occur with join events regardless of this setting.</TFMS_Surprises>
     <TFMS_NEDrops>If enabled, nerfs boss drops from Persona Core to 5 Shards instead. This is in addition to its normal drops.</TFMS_NEDrops>
-    <TFMS_Contactor>When enabled, infected creatures can inflict the infection upon hitting another creature, or increase the severity of an existing infection.\n\nDisabling this only disables spread through direct combat, not by other means.</TFMS_Contactor>
+    <TFMS_Contactor>When enabled, infected creatures can inflict the infection upon hitting another creature, or increase the severity of an existing infection.\n\nDisabling this only disables spread through direct combat, not by other means.\n\nSpreading by contact does NOT work when playing with Ambient Horror mode!!</TFMS_Contactor>
     <TFMS_Fingers_Title>Fingerspikes are also infected</TFMS_Fingers_Title>
     <TFMS_Surprises_Title>Enable Surprises</TFMS_Surprises_Title>
     <TFMS_NEDrops_Title>Nerf Elite Drops</TFMS_NEDrops_Title>
@@ -47,7 +47,8 @@
     <TFMS_ExtraSurpriseRoll_Title>Surprise Chance:</TFMS_ExtraSurpriseRoll_Title>
     <TFMS_TFHORDE_Title>Enable Horde Assaults</TFMS_TFHORDE_Title>
     <TFMS_TFHORDE>Toggles Fleshbeast Hordes: Fleshbeast assaults that use extra points for a more threatening horde of flesh</TFMS_TFHORDE>
-
+    <TFMS_BLOODONLY>Infection only spreads on bleeding targets</TFMS_BLOODONLY>
+    <TFMS_BLOODONLY_DESC>When enabled, the chance for twisted mechanites to spread only occurs if an attack hits a victim that has bleeding wounds (Off by default)\n\nThis setting still respects the infection chance per hit setting</TFMS_BLOODONLY_DESC>
 
     <TFMS_MI_BTS>Whenever you generate a new world, starway factions will never be enemies with each other. Turning this setting off allows them to possibly be enemies with each other.</TFMS_MI_BTS>
     <TFMS_MI_BTS_AASD_Title>Always Ally Starway Divisions</TFMS_MI_BTS_AASD_Title>

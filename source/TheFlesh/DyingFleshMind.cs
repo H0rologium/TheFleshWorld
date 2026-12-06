@@ -33,7 +33,7 @@ namespace TheFlesh
                     }
                 }
             }
-            bool nerfLoof = LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().lesserMindDrop;
+            bool nerfLoof = TheFlesh.settings.lesserMindDrop._Value;
             Thing thing = nerfLoof ? ThingMaker.MakeThing(ThingDefOf.Shard, null) : ThingMaker.MakeThing(ThingDefOf.AIPersonaCore, null);
             thing.stackCount = nerfLoof ? 5 : 1;
             GenSpawn.Spawn(thing, base.PositionHeld, base.Map, WipeMode.Vanish);

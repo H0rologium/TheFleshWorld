@@ -31,28 +31,27 @@ namespace TheFlesh
             [HarmonyPostfix]
             public static void AddMechaniteInfectionOnHit(DamageInfo dinfo, Pawn __instance)
             {
-                if (__instance == null || (dinfo.Instigator as Pawn) == null) return;
+                if (__instance == null || dinfo.Instigator == null) return;
                 if (TheFleshTools.anomalyShutOff(true)) return;
                 if (dinfo.Def.isRanged || dinfo.Def.isExplosive) return;
-                if (!LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().spreadonHit) return;
-                if (!Rand.Chance(LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().chanceperhitToApply)) return;
+                if (TheFleshTools.isInfectible(__instance)) return;
+                if (!TheFlesh.settings.spreadonHit._Value) return;
+                if (TheFlesh.settings.onlySpreadOnBleed._Value && !(__instance.health.hediffSet.BleedRateTotal > 0f)) return;
+                if (!Rand.Chance(TheFlesh.settings.chanceperhitToApply._Value)) return;
                 //Check if attacker has infection
                 bool hasBaseinf = ((Pawn)dinfo.Instigator).health.hediffSet.HasHediff(InternalDefOf.tfInfection);
                 bool hasAdvinf = ((Pawn)dinfo.Instigator).health.hediffSet.HasHediff(InternalDefOf.tfInfection_entity);
                 bool hasWhip = ((Pawn)dinfo.Instigator).health.hediffSet.HasHediff(HediffDef.Named("FleshWhip"));
                 if (hasBaseinf || hasAdvinf || hasWhip)
                 {
-                    if (TheFleshTools.isInfectible(__instance))
+                    Hediff inff = __instance.health.hediffSet.GetFirstHediffOfDef(InternalDefOf.tfInfection);
+                    if (inff != null)
                     {
-                        Hediff inff = __instance.health.hediffSet.GetFirstHediffOfDef(InternalDefOf.tfInfection);
-                        if (inff != null)
-                        {
-                            inff.Severity += LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().severityPerHit;
-                        }
-                        else
-                        {
-                            __instance.health.AddHediff(HediffMaker.MakeHediff(InternalDefOf.tfInfection,__instance));
-                        }
+                        inff.Severity += TheFlesh.settings.severityPerHit._Value;
+                    }
+                    else
+                    {
+                        TheFleshTools.TryInfectPawn(__instance);
                     }
                 }
 

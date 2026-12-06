@@ -19,7 +19,7 @@ namespace TheFlesh
         public override void GenerateFresh(string seed, PlanetLayer layer)
         { 
             
-            if (ModsConfig.IsActive("Horo.BTEOTW.betweenthestars") && LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().alwaysAllyWithStarway)
+            if (ModsConfig.IsActive("Horo.BTEOTW.betweenthestars") && TheFlesh.settings.alwaysAllyWithStarway._Value)
             {
                 FactionDef BTS_Starway = DefDatabase<FactionDef>.GetNamedSilentFail("BTS_Starway");
                 //Contrary to popular belief, Find.FactionManager.FirstFactionOfDef(InternalDefOf.BTS_Starway) WILL create a nullref when the player chooses

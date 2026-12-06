@@ -21,7 +21,7 @@ namespace TheFlesh
 
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            if (!ModsConfig.AnomalyActive || !LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().enableFleshHordeAssault)
+            if (!ModsConfig.AnomalyActive || !TheFlesh.settings.enableFleshHordeAssault._Value)
                 return false;
             Map map = (Map)parms.target;
             return base.CanFireNowSub(parms);

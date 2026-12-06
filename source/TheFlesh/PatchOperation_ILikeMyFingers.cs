@@ -9,7 +9,7 @@ namespace TheFlesh
 
         protected override bool ApplyWorker(XmlDocument xml)
         {
-            if (LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().allowInfectedFingerspikes)
+            if (TheFlesh.settings.allowInfectedFingerspikes._Value)
             {
                 return inner?.Apply(xml) ?? false;
             }

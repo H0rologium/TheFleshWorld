@@ -8,7 +8,7 @@ namespace TheFlesh
     {
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            if (!base.CanFireNowSub(parms) || TheFleshTools.anomalyShutOff() || !LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().enableSurpriseVisits)
+            if (!base.CanFireNowSub(parms) || TheFleshTools.anomalyShutOff() || !TheFlesh.settings.enableSurpriseVisits._Value)
             {
                 return false;
             }

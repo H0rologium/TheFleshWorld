@@ -26,12 +26,13 @@ namespace TheFlesh
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
-            if (!Rand.Chance(LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().surpriseextrachance)) return false;
-            Map map = (Map)parms.target;
-            if (!base.TryResolveParms(parms) || TheFleshTools.anomalyShutOff(true) || !LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().enableSurpriseVisits)
+            
+            if (!base.TryResolveParms(parms) || TheFleshTools.anomalyShutOff(true) || !TheFlesh.settings.enableSurpriseVisits._Value)
             {
                 return false;
             }
+            if (!Rand.Chance(TheFlesh.settings.surpriseextrachance._Value)) return false;
+            Map map = (Map)parms.target;
             List<Pawn> list = base.SpawnPawns(parms);
             if (list.Count == 0)
             {

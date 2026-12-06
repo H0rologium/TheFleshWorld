@@ -38,7 +38,7 @@
             <drawSize>2</drawSize>
         </graphicData>
         <useHitPoints>true</useHitPoints>
-        <tickerType>Normal</tickerType>
+        <tickerType>Rare</tickerType>
         <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
         <altitudeLayer>Building</altitudeLayer>
         <passability>Impassable</passability>
@@ -72,10 +72,10 @@
                 <thickness>3</thickness>
             </li>
             <li Class="CompProperties_SelfhealHitpoints">
-                <ticksPerHeal>600</ticksPerHeal> <!-- 60k ticks = 1 day -->
+                <ticksPerHeal>500</ticksPerHeal> <!-- 60k ticks = 1 day -->
             </li>
             <li Class="TheFlesh.CompProperties.CompProperties_FleshClusterCore">
-                <ticksUntilPropagation>6000</ticksUntilPropagation>
+                <ticksUntilPropagation>500</ticksUntilPropagation>
             </li>
         </comps>
     </ThingDef>

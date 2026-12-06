@@ -14,8 +14,29 @@ namespace TheFlesh.FleshCluster
             }
         }
 
+        private int nextPropagationTicks;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look<int>(ref this.nextPropagationTicks, "nextPropagationTicks", Props.TicksUntilPropagation, false);
+        }
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            if (!respawningAfterLoad)
+            {
+                if (this.nextPropagationTicks <= 0)
+                {
+                    this.nextPropagationTicks = Props.TicksUntilPropagation;
+                }
+            }
+            base.PostSpawnSetup(respawningAfterLoad);
+        }
+
         public override void CompTickRare()
         {
+            base.CompTickRare();
             this.TickIntervalDelta(Props.SpawnInterval);
         }
 
@@ -23,13 +44,13 @@ namespace TheFlesh.FleshCluster
         {
             if (!this.parent.Spawned) return;
             if (this.parent.Position.Fogged(this.parent.Map)) return;
-            Props.TicksUntilPropagation -= interval;
+            this.nextPropagationTicks -= interval;
             this.CheckShouldPropagate();
         }
 
         private void CheckShouldPropagate()
         {
-            if (Props.TicksUntilPropagation <= 0)
+            if (this.nextPropagationTicks <= 0)
             {
                 this.ResetCooldown();
                 ((tfBuilding_FleshmassCore)this.parent).AttemptPropagation();
@@ -39,12 +60,12 @@ namespace TheFlesh.FleshCluster
         private void ResetCooldown()
         {
             //Goes faster per tier
-            Props.TicksUntilPropagation = (60000 / (((tfBuilding_FleshmassCore)this.parent).FleshCoreTier + 1));
+            this.nextPropagationTicks = (60000 / (((tfBuilding_FleshmassCore)this.parent).FleshCoreTier + 1));
         }
 
         public override string CompInspectStringExtra()
         {
-            return $"{"TFCorePropLBL".Translate()} {Props.TicksUntilPropagation.ToStringTicksToPeriod(true, false, true, true, false).Colorize(ColoredText.DateTimeColor)}";
+            return "TFCorePropLBL".Translate(this.nextPropagationTicks.ToStringTicksToPeriod(true, false, true, true, false).Colorize(ColoredText.DateTimeColor));
         }
     }
 }

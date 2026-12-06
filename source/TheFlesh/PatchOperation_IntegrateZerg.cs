@@ -9,7 +9,7 @@ namespace TheFlesh
 
         protected override bool ApplyWorker(XmlDocument xml)
         {
-            if (LoadedModManager.GetMod<TheFlesh>().GetSettings<TheFleshModSettings>().mi_zerg_enablecarriers)
+            if (TheFlesh.settings.mi_zerg_enablecarriers._Value)
             {
                 return inner?.Apply(xml) ?? false;
             }

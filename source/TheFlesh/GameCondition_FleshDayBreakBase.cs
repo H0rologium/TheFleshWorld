@@ -7,7 +7,7 @@ namespace TheFlesh
 {
     public class GameCondition_FleshDayBreakBase : GameCondition_ForceWeather
     {
-        private const float SEVERITY_PER_BLAST = 0.2f;
+        private const float SEVERITY_PER_BLAST = 0.15f;
         private readonly HediffDef[] buffDefs = { HediffDefOf.FrenzyField, HediffDefOf.BloodRage };
         public override void Init()
         {
@@ -24,20 +24,15 @@ namespace TheFlesh
             if (GenLocalDate.HourFloat(this.gameConditionManager.ownerMap) == 3.0f) Messages.Message("TwistedSunMorning".Translate(), MessageTypeDefOf.ThreatBig, false);
 
 
-            if (!(Find.TickManager.TicksGame % 167 == 0) || !TheFleshTools.isDaytime(GenLocalDate.HourFloat(this.gameConditionManager.ownerMap))) return;
+            if (!(Find.TickManager.TicksGame % 250 == 0) || !TheFleshTools.isDaytime(GenLocalDate.HourFloat(this.gameConditionManager.ownerMap))) return;
             foreach (Map map in base.AffectedMaps)
             {
-                List<Pawn> victims = map.mapPawns.AllPawnsSpawned.ToList<Pawn>();
-                if (victims == null) continue;
-                if (victims.Count < 1) continue;
-
-                while (victims.Count > 0)
+                foreach (Pawn v in map.mapPawns.AllPawnsSpawned.Where((Pawn v) => !v.Position.Roofed(map) && TheFleshTools.isInfectible(v)))
                 {
-                    Pawn v = victims.PopFront();
-                    if (!v.Position.Roofed(map) && TheFleshTools.isInfected(v,true)) { buffEntity(v); continue; }
-                    if ( v.Position.Roofed(map) || !TheFleshTools.isInfectible(v) || v.Dead) continue;
+                    if (TheFleshTools.isInfected(v, true)) { buffEntity(v); continue; }
+                    if (v.Dead) continue;
                     Hediff iln = TheFleshTools.TryInfectPawn(v);
-                    if (iln == null) TheFleshTools.TryAddSeverity(v, SEVERITY_PER_BLAST);
+                    TheFleshTools.TryAddSeverity(v, SEVERITY_PER_BLAST);
                 }
             }
         }

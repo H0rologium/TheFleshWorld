@@ -17,5 +17,7 @@ namespace TheFlesh.CompProperties
             this.compClass = typeof(FleshCluster.CompFleshClusterCore);
         }
 
+        
+
     }
 }

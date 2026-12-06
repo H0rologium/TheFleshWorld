@@ -7,14 +7,6 @@ namespace TheFlesh
     [StaticConstructorOnStartup]
     public static class TheFleshTools
     {
-        public static Material skyfleshmat;
-        public static readonly SkyColorSet FleshSkyColors = new SkyColorSet(new Color(0.67f, 0.37f, 0.37f), Color.grey, new Color(0.67f, 0.37f, 0.37f), 1f);
-
-        static TheFleshTools()
-        {
-            skyfleshmat = MaterialPool.MatFrom(ContentFinder<Texture2D>.Get("Things/fleshmapbase"), ShaderDatabase.TransparentPostLight, Color.white);
-        }
-
         #region Methods
 
         public static Hediff TryInfectPawn(Pawn victim)
