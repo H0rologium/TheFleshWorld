@@ -29,7 +29,7 @@
         <defName>tfFleshClusterCore</defName>
         <label>Massive Organism Core</label>
         <description>A writing, living mass of twisted flesh and mutated bodies. It is large enough that it can barely move on its own, classifying it primarily as a living structure.\n\nIt seems to be able to convert most natural resources into more of its mass using twisted mechanites, giving it very strong propagation capabilities.</description>
-        <thingClass>TheFlesh.tfBuilding_FleshmassCore</thingClass>
+        <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshmassCore</thingClass>
         <category>Building</category>
         <size>(4,4)</size>
         <graphicData>

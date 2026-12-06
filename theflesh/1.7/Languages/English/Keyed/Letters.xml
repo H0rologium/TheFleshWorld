@@ -34,6 +34,7 @@
     <TFClusterLetterText>There's been some sort of tremor. Some sort of rumble. You've heard it, even this far away. Something REALLY big is digging its way up towards the surface!</TFClusterLetterText>
     <TFCoreTierLBL>Current Organism Tier: {0}</TFCoreTierLBL>
     <TFCorePropLBL>Organism propagation occurs in: {0}</TFCorePropLBL>
+    <TFCoreTierUp>The massive organism has evolved!</TFCoreTierUp>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>

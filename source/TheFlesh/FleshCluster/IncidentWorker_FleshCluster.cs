@@ -23,7 +23,7 @@ namespace TheFlesh.FleshCluster
             IntVec3 spawnPos;
             if (!LargeBuildingCellFinder.TryFindCell(out spawnPos, map, IncidentWorker_FleshCluster.FleshCoreSpawnParms.ForThing(InternalDefOf.tfFleshClusterCore), null, null, false)) return false;
             BuildingGroundSpawner bgs = (BuildingGroundSpawner)ThingMaker.MakeThing(InternalDefOf.FleshClusterSpawner, null);
-            tfBuilding_FleshmassCore tunnel = bgs.ThingToSpawn as tfBuilding_FleshmassCore;
+            FleshCluster.tfBuilding_FleshmassCore tunnel = bgs.ThingToSpawn as FleshCluster.tfBuilding_FleshmassCore;
             tunnel.SetFaction(Faction.OfEntities, null);
             //If managed directly in the buildingClass we can access methods and properties (such as coreTier) here, however i am moving the logic to its own Comp class
             

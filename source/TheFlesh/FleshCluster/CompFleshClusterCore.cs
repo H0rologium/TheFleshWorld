@@ -14,6 +14,8 @@ namespace TheFlesh.FleshCluster
             }
         }
 
+        private const int PROPAGATION_RESET_BASETICKS = 60000;
+
         private int nextPropagationTicks;
 
         public override void PostExposeData()
@@ -52,20 +54,21 @@ namespace TheFlesh.FleshCluster
         {
             if (this.nextPropagationTicks <= 0)
             {
-                this.ResetCooldown();
                 ((tfBuilding_FleshmassCore)this.parent).AttemptPropagation();
+                Task.Delay(100);//Wait if core tier needs to go up or not
+                this.ResetCooldown();
             }
         }
 
         private void ResetCooldown()
         {
             //Goes faster per tier
-            this.nextPropagationTicks = (60000 / (((tfBuilding_FleshmassCore)this.parent).FleshCoreTier + 1));
+            this.nextPropagationTicks = (PROPAGATION_RESET_BASETICKS / (((tfBuilding_FleshmassCore)this.parent).FleshCoreTier + 1));
         }
 
         public override string CompInspectStringExtra()
         {
-            return "TFCorePropLBL".Translate(this.nextPropagationTicks.ToStringTicksToPeriod(true, false, true, true, false).Colorize(ColoredText.DateTimeColor));
+            return "TFCorePropLBL".Translate(this.nextPropagationTicks.ToStringTicksToPeriod(false, false, true, true, false).Colorize(ColoredText.DateTimeColor));
         }
     }
 }
