@@ -1,6 +1,8 @@
 ﻿using RimWorld;
 using System.Text;
 using Verse;
+using Verse.AI.Group;
+using Verse.Sound;
 
 namespace TheFlesh.FleshCluster
 {
@@ -13,13 +15,39 @@ namespace TheFlesh.FleshCluster
         /// after a short delay. 
         /// </summary>
         private int coreTier = 0;
+        private int propagationSpawnsThisTier = 0;
+        private Lord defendCoreLord;
+        [Unsaved(false)]
+        private List<Pawn> cachedLordPawns;
         private const int SKIPS_MAX = 3;
         private const int MAX_TIER = 5;
         private const float AUTO_MAX_WEALTH_FLOOR = 1000000f;
+        private const int PROP_BUILDING_SPAWNRADIUS_MULT = 8;
 
         public int FleshCoreTier {  get { return coreTier; } }
         public int FleshCoreMAXTier { get { return MAX_TIER; } }
+        //public int CurrentTierPropagationSpawns { get { return propagationSpawnsThisTier;}  }
         
+        public Lord DefendCoreLord
+        {
+            get
+            {
+                if (this.defendCoreLord == null)
+                {
+                    this.defendCoreLord = LordMaker.MakeNewLord(base.Faction, new LordJob_DefendFleshClusterCore(this), base.Map, null);
+                }
+                return this.defendCoreLord;
+            }
+        }
+
+        private static class FleshCoreSpawnGroups
+        {
+            public static readonly List<ThingDef[]> tieredSpawnBuildings = [Array.Empty<ThingDef>(),
+            [ThingDefOf.FleshmassSpitter]];
+            public static readonly List<PawnKindDef[]> tieredSpawnPawns = [Array.Empty<PawnKindDef>(),
+            [PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Fingerspike, PawnKindDefOf.Fingerspike, InternalDefOf.tfSpiker]]; 
+        }
+
         #endregion
 
         #region utils
@@ -27,10 +55,13 @@ namespace TheFlesh.FleshCluster
         {
             base.ExposeData();
             Scribe_Values.Look<int>(ref this.coreTier, "clusterTier", 0, false);
+            Scribe_Values.Look<int>(ref this.propagationSpawnsThisTier, "propSpawnsThisTier", 0, false);
+            Scribe_References.Look<Lord>(ref this.defendCoreLord, "defendCoreLord", false);
         }
 
         public bool AttemptPropagation()
         {
+            this.propagationSpawnsThisTier++;
             switch (this.coreTier)
             {
                 case 1:
@@ -41,12 +72,49 @@ namespace TheFlesh.FleshCluster
                     Log.Error("Tried to propagate on an unfinished tier!");
                     break;
                 default:
-                    Propagate_SpawnProtectiveWalls();
+                    Propagate_SpawnProtectiveWalls(this);
                     Propagate_DeterminePowerFromWealth();
                     break;
             }
             return true;
         }
+
+        public override void PreSwapMap()
+        {
+            base.PreSwapMap();
+            this.cachedLordPawns = new List<Pawn>();
+            if (this.defendCoreLord != null)
+            {
+                this.cachedLordPawns.AddRange(this.defendCoreLord.ownedPawns);
+            }
+        }
+
+        public override void PostSwapMap()
+        {
+            base.PostSwapMap();
+            Lord lord = this.defendCoreLord;
+            if (lord != null)
+            {
+                lord.RemovePawns(this.cachedLordPawns);
+            }
+            this.cachedLordPawns.RemoveAll((Pawn p) => !p.Spawned);
+            this.defendCoreLord = null;
+            this.DefendCoreLord.AddPawns(this.cachedLordPawns, true);
+            this.cachedLordPawns = null;
+        }
+
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (!respawningAfterLoad && !base.BeingTransportedOnGravship)
+            {
+                if (base.Faction != Faction.OfEntities)
+                {
+                    this.SetFaction(Faction.OfEntities, null);
+                }
+            }
+        }
+
         #endregion
         public override string GetInspectString()
         {
@@ -59,11 +127,11 @@ namespace TheFlesh.FleshCluster
 
         #region Propagation and Spawning Logic
 
-        private void Propagate_TriggerNextTier()
+        private void Propagate_TriggerNextTier(bool isSilent = false)
         {
             if (this.coreTier < this.FleshCoreMAXTier)
             {
-                if (!(this.FleshCoreTier == 0)) Propagate_SendOverheadMessage("TFCoreTierUp".Translate());
+                if (!isSilent) Propagate_SendOverheadMessage("TFCoreTierUp".Translate());
                 coreTier++;
                 Propagate_TrySpawnTieredThingsFor(this.FleshCoreTier);
             }
@@ -88,6 +156,7 @@ namespace TheFlesh.FleshCluster
         {
             bool flag = true;
             Building possibleEdifice = cell.GetEdifice(this.Map);
+            flag = !cell.Impassable(this.Map);
             if (!cell.InBounds(this.Map)) flag = false;
             if (possibleEdifice != null && possibleEdifice.Faction == Faction.OfPlayer) flag = false;
             if (!cell.GetTerrain(this.Map).affordances.Contains(TerrainAffordanceDefOf.Light)) flag = false;
@@ -96,39 +165,42 @@ namespace TheFlesh.FleshCluster
 
         private void Propagate_TrySpawnTieredThingsFor(int tier)
         {
-            List<ThingDef> buildingsToSpawn = new List<ThingDef>();
-            List<PawnKindDef> pawnsToSpawn = new List<PawnKindDef>();
-            switch (tier)
+            ThingDef[] buildingsToSpawn = FleshCoreSpawnGroups.tieredSpawnBuildings.ElementAt(coreTier);
+            PawnKindDef[] pawnsToSpawn = FleshCoreSpawnGroups.tieredSpawnPawns.ElementAt(coreTier);
+            Propagate_TrySpawnBuildingsFor(buildingsToSpawn);
+            Propagate_TrySpawnPawnsFor(pawnsToSpawn);
+        }
+
+        private void Propagate_TrySpawnBuildingsFor(ThingDef[] buildings)
+        {
+            int iter = 0;
+            int ADDITIONAL_SPAWN_OFFSET = 2;
+            while (buildings.Length > iter)
             {
-                case 1:
-                    buildingsToSpawn.AddRange([ThingDefOf.FleshmassSpitter]);
-                    pawnsToSpawn.AddRange([PawnKindDefOf.Toughspike,PawnKindDefOf.Toughspike,PawnKindDefOf.Toughspike,PawnKindDefOf.Fingerspike,PawnKindDefOf.Fingerspike,InternalDefOf.tfSpiker]);
-                    Propagate_TrySpawnBuildingsFor(ref buildingsToSpawn);
-                    Propagate_TrySpawnPawnsFor(ref pawnsToSpawn);
-                    break;
-                default:
-                    Log.Error("Trying to spawn a set of tiered Things for flesh core however was not provided a valid tier!");
-                    break;
+                Thing nxt = ThingMaker.MakeThing(buildings[iter]);
+                iter++;
+                nxt.SetFaction(Faction.OfEntities);
+                IntVec3 coreCell = this.Position;
+                IntVec3 nearestViable;
+                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier)+ADDITIONAL_SPAWN_OFFSET), ((IntVec3 x) => !x.Impassable(this.Map) && x.GetAffordances(this.Map).Contains(TerrainAffordanceDefOf.Light)),out nearestViable))
+                {
+                    GenSpawn.Spawn(nxt,nearestViable,this.Map,WipeMode.VanishOrMoveAside);
+                }
+                Task.Delay(Rand.Range(50,100));//Delay sound AND next building spawn, both for performance and to look a little better 
+                Propagate_CreateEffectsForBuildingSpawn(nearestViable);
             }
         }
 
-        private void Propagate_TrySpawnBuildingsFor(ref List<ThingDef> buildings)
+        private void Propagate_TrySpawnPawnsFor(PawnKindDef[] pawns)
         {
-            while (buildings.Count > 0)
+            int iter = 0;
+            while (pawns.Length > iter)
             {
-                ThingDef nxtBuilding = buildings.PopFront();
-
-                //Find nearest free cell to core
-                //Spawn in buildings
-                Propagate_CreateEffectsForBuildingSpawn();
-            }
-        }
-
-        private void Propagate_TrySpawnPawnsFor(ref List<PawnKindDef> pawns)
-        {
-            while (pawns.Count > 0)
-            {
-               //PawnGenerator.GeneratePawn()
+                PawnGenerationRequest pgr = new(pawns[iter], base.Faction); 
+                Pawn requestedPawn = PawnGenerator.GeneratePawn(pgr);
+                GenSpawn.Spawn(requestedPawn,base.Position,base.Map,WipeMode.Vanish);
+                this.defendCoreLord.AddPawn(requestedPawn);
+                iter++;
             }
         }
 
@@ -136,22 +208,23 @@ namespace TheFlesh.FleshCluster
         /// Creates a flesh splatter and noise at a spawn position.
         /// </summary>
         /// <param name="pos">Source cell to spawn effects from</param>
-        private void Propagate_CreateEffectsForBuildingSpawn(IntVec3 pos)
+        private void Propagate_CreateEffectsForBuildingSpawn(IntVec3 pos, int count = 10)
         {
-            Log.Error("METHOD NOT IMPLEMENTED: CREATEEFFECTSFORBUILDINGSPAWN");
+            FilthMaker.TryMakeFilth(pos,base.Map,ThingDefOf.Filth_TwistedFlesh,count,FilthSourceFlags.Unnatural,true);
+            SoundDefOf.FleshmassBirth.PlayOneShot(new TargetInfo(pos,base.Map));
         }
 
-        private void Propagate_SpawnProtectiveWalls()
+        private void Propagate_SpawnProtectiveWalls(Building defendSRC)
         {
-            IEnumerable<IntVec3> cells = GenAdj.CellsAdjacent8Way(this);
+            IEnumerable<IntVec3> cells = GenAdj.CellsAdjacent8Way(defendSRC);
             for (int celli = 0; celli < cells.Count(); celli++)
             {
                 IntVec3 nxtCell = cells.ElementAt(celli);
                 if (!Propagate_IsValidCellToPropagateTo(nxtCell)) continue;
                 ThingDef fleshMass = ThingDefOf.Fleshmass;
-                GenSpawn.Spawn(fleshMass,nxtCell,this.Map,WipeMode.Vanish);
+                GenSpawn.Spawn(fleshMass,nxtCell,defendSRC.Map,WipeMode.Vanish);
             }
-            Propagate_CreateEffectsForBuildingSpawn(this.Position);
+            Propagate_CreateEffectsForBuildingSpawn(defendSRC.Position,40);
         }
 
         /// <summary>
@@ -161,12 +234,12 @@ namespace TheFlesh.FleshCluster
         {
             //Every wealth interval should increase our threat factor
             float playerWealth = this.Map.wealthWatcher.WealthTotal;
-            int skips = (playerWealth >= AUTO_MAX_WEALTH_FLOOR) ? this.FleshCoreMAXTier : 1+Math.Clamp((int)Math.Floor(playerWealth / 70000f),0,SKIPS_MAX);
+            int skips = (playerWealth >= AUTO_MAX_WEALTH_FLOOR) ? this.FleshCoreMAXTier : Math.Clamp((int)Math.Floor(playerWealth / 70000f),1,SKIPS_MAX);
             while (skips > 0)
             {
                 skips--;
-                Task.Delay(500);
-                Propagate_TriggerNextTier();
+                Task.Delay(400);
+                Propagate_TriggerNextTier(true);
             }
         }
 

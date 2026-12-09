@@ -6,7 +6,8 @@ namespace TheFlesh.FleshCluster
     {
         public static readonly LargeBuildingSpawnParms FleshCoreSpawnParms = new LargeBuildingSpawnParms
         {
-            ignoreTerrainAffordance = true
+            ignoreTerrainAffordance = true,
+            overrideSize = new IntVec2(6,6)
         };
 
         #region Spawners

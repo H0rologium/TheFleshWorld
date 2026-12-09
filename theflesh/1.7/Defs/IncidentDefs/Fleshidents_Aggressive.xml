@@ -19,8 +19,8 @@
         <letterDef>ThreatBig</letterDef>
         <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
         <minRefireDays>10</minRefireDays>
-        <baseChance>1.5</baseChance>
-        <pointsScaleable>true</pointsScaleable>
+        <baseChance>1.55</baseChance>
+        <!--<pointsScaleable>true</pointsScaleable>-->
         <targetTags>
             <li>Map_PlayerHome</li>
         </targetTags>

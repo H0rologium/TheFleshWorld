@@ -79,4 +79,10 @@
             </li>
         </comps>
     </ThingDef>
+    <ThingDef ParentName="BuildingNaturalBase">
+        <defName>FleshClusterSensorNode</defName>
+        <label>Living Sensor</label>
+        <description>A living mass of neural and olfactory sensors. Linking back to the core, this building acts as an additional way for the organism to observe its surroundings.</description>
+        
+    </ThingDef>
 </Defs>
