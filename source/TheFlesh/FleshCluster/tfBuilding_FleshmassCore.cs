@@ -23,6 +23,7 @@ namespace TheFlesh.FleshCluster
         private const int MAX_TIER = 5;
         private const float AUTO_MAX_WEALTH_FLOOR = 1000000f;
         private const int PROP_BUILDING_SPAWNRADIUS_MULT = 8;
+        private const int PROP_CORE_PAWN_SPAWN_RADIUS_CELLS = 5;
 
         public int FleshCoreTier {  get { return coreTier; } }
         public int FleshCoreMAXTier { get { return MAX_TIER; } }
@@ -43,7 +44,7 @@ namespace TheFlesh.FleshCluster
         private static class FleshCoreSpawnGroups
         {
             public static readonly List<ThingDef[]> tieredSpawnBuildings = [Array.Empty<ThingDef>(),
-            [ThingDefOf.FleshmassSpitter]];
+            [ThingDefOf.FleshmassSpitter, InternalDefOf.FleshClusterSensorNode]];
             public static readonly List<PawnKindDef[]> tieredSpawnPawns = [Array.Empty<PawnKindDef>(),
             [PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Fingerspike, PawnKindDefOf.Fingerspike, InternalDefOf.tfSpiker]]; 
         }
@@ -61,16 +62,19 @@ namespace TheFlesh.FleshCluster
 
         public bool AttemptPropagation()
         {
-            this.propagationSpawnsThisTier++;
             switch (this.coreTier)
             {
                 case 1:
-                case 2:
+
+                    break;
                 case 3:
+                    Propagate_SpawnProtectiveWalls(this);
+                    break;
                 case 4:
+                case 2:
                 case MAX_TIER:
                     Log.Error("Tried to propagate on an unfinished tier!");
-                    break;
+                    return false;
                 default:
                     Propagate_SpawnProtectiveWalls(this);
                     Propagate_DeterminePowerFromWealth();
@@ -182,7 +186,7 @@ namespace TheFlesh.FleshCluster
                 nxt.SetFaction(Faction.OfEntities);
                 IntVec3 coreCell = this.Position;
                 IntVec3 nearestViable;
-                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier)+ADDITIONAL_SPAWN_OFFSET), ((IntVec3 x) => !x.Impassable(this.Map) && x.GetAffordances(this.Map).Contains(TerrainAffordanceDefOf.Light)),out nearestViable))
+                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier)+ADDITIONAL_SPAWN_OFFSET), ((IntVec3 c) => Propagate_IsValidCellToPropagateTo(c)),out nearestViable))
                 {
                     GenSpawn.Spawn(nxt,nearestViable,this.Map,WipeMode.VanishOrMoveAside);
                 }
@@ -193,13 +197,24 @@ namespace TheFlesh.FleshCluster
 
         private void Propagate_TrySpawnPawnsFor(PawnKindDef[] pawns)
         {
+            List<PawnFlyer> flyers = new List<PawnFlyer>();
+            List<IntVec3> flyerCells = new List<IntVec3>();
+            CellRect cellRect = GenAdj.OccupiedRect(base.Position, Rot4.North, InternalDefOf.tfFleshClusterCore.size).ContractedBy(2);
             int iter = 0;
             while (pawns.Length > iter)
             {
+                IntVec3 randomCell = cellRect.RandomCell;
                 PawnGenerationRequest pgr = new(pawns[iter], base.Faction); 
                 Pawn requestedPawn = PawnGenerator.GeneratePawn(pgr);
                 GenSpawn.Spawn(requestedPawn,base.Position,base.Map,WipeMode.Vanish);
                 this.defendCoreLord.AddPawn(requestedPawn);
+                IntVec3 iv3;
+                CellFinder.TryFindRandomCellNear(base.Position, base.Map, InternalDefOf.tfFleshClusterCore.size.x / 2 + 1,
+                    ((IntVec3 cell) => !cell.Fogged(base.Map) && cell.Walkable(base.Map) && !cell.Impassable(base.Map)),
+                    out iv3, -1);
+                requestedPawn.rotationTracker.FaceCell(iv3);
+                flyers.Add(PawnFlyer.MakeFlyer(ThingDefOf.PawnFlyer_Stun, requestedPawn, iv3, null,null,false,new UnityEngine.Vector3?(randomCell.ToVector3()+new UnityEngine.Vector3(0f,0f,-1f)),null,default(LocalTargetInfo)));
+                flyerCells.Add(randomCell);
                 iter++;
             }
         }

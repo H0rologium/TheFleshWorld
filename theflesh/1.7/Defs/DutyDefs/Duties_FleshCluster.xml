@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <DutyDef>
+        <defName>DefendFleshClusterCore</defName>
+        <thinkNode Class="ThinkNode_Priority">
+            <subNodes>
+                <li Class="JobGiver_AIDefendPoint">
+                    <targetAcquireRadius>50</targetAcquireRadius>
+                    <targetKeepRadius>65</targetKeepRadius>
+                </li>
+                <li Class="JobGiver_WanderNearDutyLocation">
+                    <wanderRadius>12</wanderRadius>
+                    <locomotionUrgencyOutsideRadius>Walk</locomotionUrgencyOutsideRadius>
+                    <expireOnNearbyEnemy>true</expireOnNearbyEnemy>
+                </li>
+            </subNodes>
+        </thinkNode>
+    </DutyDef>
+</Defs>

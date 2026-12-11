@@ -1,5 +1,6 @@
 ﻿using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace TheFlesh
 {
@@ -17,6 +18,7 @@ namespace TheFlesh
         public static ThingDef tfFleshClusterCore;
         public static ThingDef FleshClusterSpawner;
         public static ThingDef FleshClusterSensorNode;
+
 
         public static FactionDef SWBioDivision;
 
@@ -36,5 +38,7 @@ namespace TheFlesh
         public static WeatherDef FleshDayBreak;
 
         public static EffecterDef tFleshMindDeath;
+
+        public static DutyDef DefendFleshClusterCore;
     }
 }
