@@ -35,6 +35,7 @@
     <TFCoreTierLBL>Current Organism Tier: {0}</TFCoreTierLBL>
     <TFCorePropLBL>Organism propagation occurs in: {0}</TFCorePropLBL>
     <TFCoreTierUp>The massive organism has evolved!</TFCoreTierUp>
+    <TFClusterAnimalInfectMessage>A new host has been infected by the Massive Organism!</TFClusterAnimalInfectMessage>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>

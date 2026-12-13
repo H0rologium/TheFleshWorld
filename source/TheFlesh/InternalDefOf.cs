@@ -18,7 +18,7 @@ namespace TheFlesh
         public static ThingDef tfFleshClusterCore;
         public static ThingDef FleshClusterSpawner;
         public static ThingDef FleshClusterSensorNode;
-
+        public static ThingDef FleshClusterShriekingPillar;
 
         public static FactionDef SWBioDivision;
 

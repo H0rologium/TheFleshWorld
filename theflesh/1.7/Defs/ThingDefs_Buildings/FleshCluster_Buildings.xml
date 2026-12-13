@@ -27,7 +27,7 @@
     </ThingDef>
     <ThingDef ParentName="BuildingNaturalBase">
         <defName>tfFleshClusterCore</defName>
-        <label>Massive Organism Core</label>
+        <label>Massive Organism</label>
         <description>A writing, living mass of twisted flesh and mutated bodies. It is large enough that it can barely move on its own, classifying it primarily as a living structure.\n\nIt seems to be able to convert most natural resources into more of its mass using twisted mechanites, giving it very strong propagation capabilities.</description>
         <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshmassCore</thingClass>
         <category>Building</category>
@@ -84,6 +84,12 @@
         <defName>FleshClusterSensorNode</defName>
         <label>Living Sensor</label>
         <description>A living mass of neural and olfactory sensors. Linking back to the core, this building acts as an additional way for the organism to observe its surroundings.</description>
+        
+    </ThingDef>
+    <ThingDef ParentName="BuildingNaturalBase">
+        <defName>FleshClusterShriekingPillar</defName>
+        <label>Shrieking Pillar</label>
+        <description>A pillar of writing, twisted flesh. Many mouths line this mass, constantly letting out inhuman groans and cries. Very unnerving to listen to.</description>
         
     </ThingDef>
     <!--

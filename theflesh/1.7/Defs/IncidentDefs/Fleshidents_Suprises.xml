@@ -6,18 +6,16 @@
         <label>Twisted Mechanite Infection</label>
         <workerClass>TheFlesh.IncidentWorker_SurpriseInfection</workerClass>
         <category>Misc</category>
-        <baseChance>0.1</baseChance>
+        <baseChance>0.03</baseChance>
         <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
         <requireColonistsPresent>True</requireColonistsPresent>
         <earliestDay>30</earliestDay>
         <minPopulation>4</minPopulation>
         <tale>IllnessRevealed</tale>
         <targetTags>
-            <li>Map_PlayerHome</li>
             <li>Map_TempIncident</li>
             <li>Map_Misc</li>
             <li>Map_RaidBeacon</li>
-            <li>Caravan</li>
         </targetTags>
     </IncidentDef>
 
