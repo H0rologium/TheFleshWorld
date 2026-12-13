@@ -92,6 +92,18 @@
         <description>A pillar of writing, twisted flesh. Many mouths line this mass, constantly letting out inhuman groans and cries. Very unnerving to listen to.</description>
         
     </ThingDef>
+    <ThingDef ParentName="BuildingNaturalBase">
+        <defName>FleshClusterGestator</defName>
+        <label>Flesh Gestator</label>
+        <description>A mound of living tissue designed to use twisted matter to reproduce. Spawns fleshbeasts over an interval.</description>
+        
+    </ThingDef>
+    <ThingDef ParentName="BuildingNaturalBase">
+        <defName>FleshClusterStele</defName>
+        <label>Living Steele</label>
+        <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. The smaller creatures will split apart when this building is damaged.</description>
+        
+    </ThingDef>
     <!--
     <ThingDef ParentName="BuildingNaturalBase">
         <defName></defName>

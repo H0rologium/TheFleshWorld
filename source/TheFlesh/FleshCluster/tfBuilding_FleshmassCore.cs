@@ -46,12 +46,18 @@ namespace TheFlesh.FleshCluster
         private static class FleshCoreSpawnGroups
         {
             public static readonly List<ThingDef[]> tieredSpawnBuildings = [Array.Empty<ThingDef>(),
-            [ThingDefOf.FleshmassSpitter, InternalDefOf.FleshClusterSensorNode]];
+            [ThingDefOf.FleshmassSpitter, InternalDefOf.FleshClusterSensorNode],
+            [ThingDefOf.FleshmassSpitter, InternalDefOf.FleshClusterSensorNode, InternalDefOf.FleshClusterSensorNode,InternalDefOf.FleshClusterShriekingPillar,InternalDefOf.FleshClusterShriekingPillar,InternalDefOf.FleshClusterGestator,InternalDefOf.FleshClusterGestator]];
             public static readonly List<PawnKindDef[]> tieredSpawnPawns = [Array.Empty<PawnKindDef>(),
-            [PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Fingerspike, PawnKindDefOf.Fingerspike, InternalDefOf.tfSpiker]];
+            [PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Toughspike, PawnKindDefOf.Fingerspike, PawnKindDefOf.Fingerspike, InternalDefOf.tfSpiker],
+            [InternalDefOf.tfBloater,InternalDefOf.tfBloater,InternalDefOf.tfBloater,InternalDefOf.tfBloater]];
 
-            public static readonly List<ThingDef[]> randomPropBuildingSpawnsPerTier = [Array.Empty<ThingDef>(),[InternalDefOf.FleshClusterShriekingPillar,ThingDefOf.Fleshbulb,InternalDefOf.FleshClusterSensorNode]];
-            public static readonly List<PawnKindDef[]> randomPropPawnSpawnsPerTier = [Array.Empty<PawnKindDef>(),[PawnKindDefOf.Fingerspike]];
+            public static readonly List<ThingDef[]> randomPropBuildingSpawnsPerTier = [Array.Empty<ThingDef>(),
+            [InternalDefOf.FleshClusterShriekingPillar,ThingDefOf.Fleshbulb,InternalDefOf.FleshClusterSensorNode],
+            []];
+            public static readonly List<PawnKindDef[]> randomPropPawnSpawnsPerTier = [Array.Empty<PawnKindDef>(),
+            [PawnKindDefOf.Fingerspike],
+            [InternalDefOf.tfSpiker,InternalDefOf.tfSpiker,InternalDefOf.tfNewborn,InternalDefOf.tfNewborn,PawnKindDefOf.Toughspike,PawnKindDefOf.Toughspike]];
 
         }
 
@@ -67,15 +73,18 @@ namespace TheFlesh.FleshCluster
             public static void TryAffliction(int tier, Map map)
             {
                 //Afflictions by increasing roughness
-                IntRange roughness = new IntRange(0, tier - 1);
+                IntRange roughness = tier == 1 ? IntRange.Zero : new IntRange(0, tier - 1);
                 Afflict_Callbacks afflictions = Afflict_Animal;
                 afflictions += Afflict_Weather;
-                afflictions.GetInvocationList()[roughness.RandomInRange].DynamicInvoke([map,tier]);
+                afflictions += Afflict_WildMenInfected;
+                //As tiers go up the minimum 'worst' affliction should be raised
+                Delegate[] randAffliction = afflictions.GetInvocationList();
+                randAffliction[Math.Clamp(roughness.RandomInRange,tier-1, randAffliction.Length)].DynamicInvoke([map,tier]);
             }
 
             private static void Afflict_Animal(Map map, int tier)
             {
-                float cpMult = tier * 100f;
+                float cpMult = tier * 150f;
                 Pawn animal = map.mapPawns.AllPawnsSpawned.Where((Pawn p) => p.IsAnimal 
                     && TheFleshTools.isInfectible(p)
                     && p.kindDef.combatPower <= cpMult
@@ -88,6 +97,11 @@ namespace TheFlesh.FleshCluster
             }
 
             private static void Afflict_Weather(Map map, int tier)
+            {
+
+            }
+
+            private static void Afflict_WildMenInfected(Map map, int tier)
             {
 
             }
@@ -107,26 +121,23 @@ namespace TheFlesh.FleshCluster
         public bool AttemptPropagation()
         {
             IntRange randAffliction = new IntRange(0, 10);
+            if (randAffliction.RandomInRange == this.coreTier)
+            {
+                Propagation_Affliction.TryAffliction(this.coreTier, base.Map);
+            }
             //Extra goodies for tiers
             switch (this.coreTier)
             {
-                case 1:
-                    if (randAffliction.RandomInRange == this.coreTier)
-                    {
-                        Propagation_Affliction.TryAffliction(this.coreTier,base.Map);
-                    }
-                    break;
                 case 3:
+                case 4:
+                case MAX_TIER:
                     Propagate_SpawnProtectiveWalls(this);
                     break;
-                case 4:
-                case 2:
-                case MAX_TIER:
-                    Log.Error("Tried to propagate on an unfinished tier!");
-                    return false;
-                default:
+                case 0:
                     Propagate_SpawnProtectiveWalls(this);
                     Propagate_DeterminePowerFromWealth();
+                    return true;
+                default:
                     return true;
             }
             ThingDef[] propBuildings = FleshCoreSpawnGroups.randomPropBuildingSpawnsPerTier[this.coreTier];
