@@ -11,7 +11,7 @@
     <TwistedSunNightfall>The sun has set for now. It is relatively safe to go outside until the next morning</TwistedSunNightfall>
     <TwistedSunMorning>The sun will rise within an hour or two! Get back inside!</TwistedSunMorning>
     <CleanRitualCompleteLabel>{0} complete</CleanRitualCompleteLabel>
-    <CleanRitualCompleteText>{0_nameDef} has finished performing {RITUAL_definite} ritual. The archotech will soon cleanse the area of twisted mechanites.{2}</CleanRitualCompleteText>
+    <CleanRitualCompleteText>{0_nameDef} has finished performing {RITUAL_definite} ritual. The archotech will soon cleanse the area of twisted mechanites.{2}{3}</CleanRitualCompleteText>
     <AnimalInfectMessage>Something is out there...</AnimalInfectMessage>
     <ColonistInfectLabel>Colonist Infected</ColonistInfectLabel>
     <ColonistInfectText>While out and about, {0} took a deep breath... and gagged. A thin, almost imperceptible strand of airborne matter was accidentally inhaled!\n\n{0} can already feel a strange illness developing in their body. They should see a doctor, and soon.</ColonistInfectText>
@@ -21,6 +21,8 @@
     <HealCauseLabel>Twisted Mechanites</HealCauseLabel>
     <AdditionalRitualRewardTF>Due to a high ritual quality, fleshbeasts in the area will also be weakened.</AdditionalRitualRewardTF>
     <AdditionalRitualRewardTFREQ>At this ritual quality, any fleshbeasts spawned on the map will also be weakened for a medium duration.</AdditionalRitualRewardTFREQ>
+    <AdditionalRitualRewardTFREQCluster>At this ritual quality, any high tier fleshbeasts will also suffer or be stunted.</AdditionalRitualRewardTFREQCluster>
+    <AdditionalRitualRewardDelayCore>Due to an even higher ritual quality, any advanced fleshbeasts will be stunted or suffer other penalties.</AdditionalRitualRewardDelayCore>
     <AbilityOrganShapeDeniedThing>There is not enough accessible raw flesh to transmute the targeted item stack.</AbilityOrganShapeDeniedThing>
     <TFITFM_Label>Twisted Mechanites</TFITFM_Label>
     <TFITFM_Text>You have detected that someone has caught an infection. Unlike other mechanites, Twisted Mechanites should be treated with the best medicine, as the side effects are quite dire.</TFITFM_Text>
@@ -36,6 +38,15 @@
     <TFCorePropLBL>Organism propagation occurs in: {0}</TFCorePropLBL>
     <TFCoreTierUp>The massive organism has evolved!</TFCoreTierUp>
     <TFClusterAnimalInfectMessage>A new host has been infected by the Massive Organism!</TFClusterAnimalInfectMessage>
+    <TFClusterTreeBurstLabel>Tree Reshaping Imminent</TFClusterTreeBurstLabel>
+    <TFClusterTreeBurstText>The Massive Organism's influence has reached the roots of nearby harbinger trees. All harbinger trees will reshape into horrid mutated extensions of the Massive Organism</TFClusterTreeBurstText>
+    <TFClusterWildWander>A group of infected wild men have been drawn to the Massive Organism's area!</TFClusterWildWander>
+    <TFClusterPsychicScrambleLBL>Psychic Disturbance</TFClusterPsychicScrambleLBL>
+    <TFClusterPsychicScramble>It seems the Massive Organism has developed a psychic organ. It just emitted a psychic pulse that can mess with the minds of your colonists.\n\nThose with higher psychic sensitivity will be MUCH more affected by this.</TFClusterPsychicScramble>
+    <TFClusterCatatonicLBL>Catatonic: {0}</TFClusterCatatonicLBL>
+    <TFClusterCatatonicText>{0} has fallen catatonic due to an intense psychic attack! It should wear off in a few hours.</TFClusterCatatonicText>
+    <TFClusterHorde>Fleshbeast Horde</TFClusterHorde>
+    <TFClusterHordeTXT>The massive organism is churning, squelching, screaming. It is pulling mass from deep underground, and creating a horde of fleshbeasts to assault you. Prepare yourself!</TFClusterHordeTXT>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>

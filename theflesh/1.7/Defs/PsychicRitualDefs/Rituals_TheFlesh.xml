@@ -5,9 +5,9 @@
     <TheFlesh.PsychicRitual_PurgeMechanitesPlayer>
         <defName>PurgeMechanitesPlayer</defName>
         <label>Purge Mechanites</label>
-        <description>Make an appeal to a dark archotech to deactive all twisted mechanites nearby. As the twisted mechanites are by archotech design, a great offering is needed for appeasement.\n\nA sufficient ritual may also temporarily weaken fleshbeasts in the area.</description>
+        <description>Make an appeal to a dark archotech to deactive all twisted mechanites nearby. As the twisted mechanites are by archotech design, a great offering is needed for appeasement.\n\nHigher ritual qualities may also provide bigger benefit depending on what kind of entities are nearby.</description>
         <researchPrerequisite>SummonFleshbeastsPlayer</researchPrerequisite>
-        <outcomeDescription>A successful ritual will remove any carrier of Twisted Mechanites from the area after a short delay.{0}</outcomeDescription>
+        <outcomeDescription>A successful ritual will remove any carrier of Twisted Mechanites from the area after a short delay.{0}{1}</outcomeDescription>
         <hoursUntilOutcome>1</hoursUntilOutcome>
         <castableOnPocketMaps>false</castableOnPocketMaps>
         <layerWhitelist>

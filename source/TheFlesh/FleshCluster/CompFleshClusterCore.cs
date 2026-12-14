@@ -59,7 +59,7 @@ namespace TheFlesh.FleshCluster
             }
         }
 
-        private void ResetCooldown()
+        public void ResetCooldown()
         {
             //Goes faster per tier
             this.nextPropagationTicks = (PROPAGATION_RESET_BASETICKS / (((tfBuilding_FleshmassCore)this.parent).FleshCoreTier + 1));

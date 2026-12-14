@@ -104,12 +104,10 @@
         <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. The smaller creatures will split apart when this building is damaged.</description>
         
     </ThingDef>
-    <!--
     <ThingDef ParentName="BuildingNaturalBase">
-        <defName></defName>
-        <label></label>
-        <description></description>
+        <defName>FleshClusterIntestinalBuilding</defName>
+        <label>Writhing Intestine</label>
+        <description>A giant intestine. Growing from a Massive Organism, these intestinal tubes run under the ground directly to the core, allowing the Massive Organism to propagate to differing areas quickly.</description>
         
     </ThingDef>
-    -->
 </Defs>

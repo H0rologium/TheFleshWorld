@@ -1,6 +1,7 @@
 ﻿using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
+using TheFlesh.FleshCluster;
 using Verse;
 using Verse.AI.Group;
 
@@ -9,6 +10,7 @@ namespace TheFlesh
     public class PsychicRitualToil_PurgeMechanitesPlayer : PsychicRitualToil
     {
         private const float WEAKEN_THRESHOLD = 0.55f;
+        private const float FC_DELAY_PROPAGATION_THRESHOLD = 0.75f;
         public PsychicRitualToil_PurgeMechanitesPlayer(PsychicRitualRoleDef invokerRole)
         {
             this.invokerRole = invokerRole;
@@ -23,7 +25,9 @@ namespace TheFlesh
             }
             if (TheFleshTools.anomalyShutOff()) return;
             this.CleanMechanites(psychicRitual);
-            Find.LetterStack.ReceiveLetter("CleanRitualCompleteLabel".Translate(psychicRitual.def.label), "CleanRitualCompleteText".Translate(pawn, psychicRitual.def.Named("RITUAL"),(psychicRitual.PowerPercent>=WEAKEN_THRESHOLD ? $" {"AdditionalRitualRewardTF".Translate()}" : string.Empty)), LetterDefOf.PositiveEvent,LookTargets.Invalid, null, null, null, null, 0, true);
+            Find.LetterStack.ReceiveLetter("CleanRitualCompleteLabel".Translate(psychicRitual.def.label),"CleanRitualCompleteText".Translate(pawn, psychicRitual.def.Named("RITUAL"),
+                (psychicRitual.PowerPercent>=WEAKEN_THRESHOLD ? $"\n\n{"AdditionalRitualRewardTF".Translate()}" : string.Empty),
+                (psychicRitual.PowerPercent>=FC_DELAY_PROPAGATION_THRESHOLD ? $"\n\n{"AdditionalRitualRewardDelayCore".Translate()}" : string.Empty)), LetterDefOf.PositiveEvent,LookTargets.Invalid, null, null, null, null, 0, true);
         }
 
         private void CleanMechanites(PsychicRitual rit)
@@ -41,6 +45,22 @@ namespace TheFlesh
                 if (effectiveness >= WEAKEN_THRESHOLD && TheFleshTools.isInfected(potential,true))
                 {
                     potential.health.AddHediff(InternalDefOf.tfHoraxWeaken);
+                }
+            }
+            if (effectiveness >= FC_DELAY_PROPAGATION_THRESHOLD)
+            {
+                Building? core = rit.Map.listerBuildings.allBuildingsNonColonist.Where((Building b) => b.def == InternalDefOf.tfFleshClusterCore).FirstOrDefault();
+                if (core != null)
+                {
+                    CompFleshClusterCore coreComp = ((tfBuilding_FleshmassCore)core).GetComp<CompFleshClusterCore>();
+                    coreComp.ResetCooldown();
+                    ((tfBuilding_FleshmassCore)core).PropagationSpawnsThisTier = 0;
+                }
+                List<Building> gestators = rit.Map.listerBuildings.allBuildingsNonColonist.Where((Building c) => c.def == InternalDefOf.FleshClusterGestator).ToList();
+                foreach (Building gestator in gestators)
+                {
+                    CompFleshClusterGestator gest = ((tfBuilding_FleshClusterGestator)gestator).GetComp<CompFleshClusterGestator>();
+                    gest.ResetSpawnCooldown();
                 }
             }
         }

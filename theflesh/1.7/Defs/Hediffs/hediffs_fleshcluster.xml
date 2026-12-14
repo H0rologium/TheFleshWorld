@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <HediffDef>
+        <defName>FleshPsychicUnease</defName>
+        <label>Psychic Unease</label>
+        <hediffClass>HediffWithComps</hediffClass>
+        <description>Psychic attack inflicted by an anomalous entity. The effect is not as potent thanks to limited psychic sensitivity</description>
+        <isBad>true</isBad>
+        <defaultLabelColor>(90,27,124)</defaultLabelColor>
+        <stages>
+            <li>
+                <statOffsets>
+                    <RestFallRateFactor>-0.3</RestFallRateFactor>
+                    <MoveSpeed>-0.1</MoveSpeed>
+                    <MentalBreakThreshold>0.3</MentalBreakThreshold>
+                    <GlobalLearningFactor>-0.6</GlobalLearningFactor>
+                    <WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+                    <PsychicSensitivity>-0.5</PsychicSensitivity>
+                </statOffsets>
+            </li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_DisappearsOnDeath" />
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>15000</disappearsAfterTicks>
+            </li>
+            <li Class="HediffCompProperties_RecoveryThought">
+                <thought>VoidCatharsis</thought>
+            </li>
+        </comps>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>FleshPsychicScramble</defName>
+        <label>Psychic Scramble</label>
+        <hediffClass>HediffWithComps</hediffClass>
+        <description>Psychic attack inflicted by an anomalous entity</description>
+        <isBad>true</isBad>
+        <defaultLabelColor>(124,42,124)</defaultLabelColor>
+        <stages>
+            <li>
+                <statOffsets>
+                    <RestFallRateFactor>-0.1</RestFallRateFactor>
+                    <MoveSpeed>-0.25</MoveSpeed>
+                    <MentalBreakThreshold>0.67</MentalBreakThreshold>
+                    <GlobalLearningFactor>-0.9</GlobalLearningFactor>
+                    <WorkSpeedGlobal>-0.35</WorkSpeedGlobal>
+                    <PsychicSensitivity>-0.8</PsychicSensitivity>
+                </statOffsets>
+            </li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>18000</disappearsAfterTicks>
+            </li>
+            <li Class="HediffCompProperties_DisappearsOnDeath" />
+            <li Class="HediffCompProperties_RecoveryThought">
+                <thought>VoidCatharsis</thought>
+            </li>
+        </comps>
+    </HediffDef>
+
+    <HediffDef>
+        <defName>FleshCatatonic</defName>
+        <label>catatonic breakdown</label>
+        <hediffClass>HediffWithComps</hediffClass>
+        <labelNoun>a catatonic breakdown</labelNoun>
+        <description>A state of mental shock which leads to a total inability to function. The victim collapses, effectively unconscious.</description>
+        <isBad>true</isBad>
+        <defaultLabelColor>(124,26,52)</defaultLabelColor>
+        <stages>
+            <li>
+                <capMods>
+                <li>
+                    <capacity>Consciousness</capacity>
+                    <setMax>0.1</setMax>
+                </li>
+                </capMods>
+            </li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_RecoveryThought">
+                <thought>PsychicRitualVictim</thought>
+            </li>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>22000</disappearsAfterTicks>
+            </li>
+            <li Class="HediffCompProperties_DisappearsOnDeath" />
+        </comps>
+    </HediffDef>
+</Defs>

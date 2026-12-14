@@ -21,6 +21,7 @@ namespace TheFlesh
         public static ThingDef FleshClusterShriekingPillar;
         public static ThingDef FleshClusterGestator;
         public static ThingDef FleshClusterStele;
+        public static ThingDef FleshClusterIntestinalBuilding;
 
         public static FactionDef SWBioDivision;
 
@@ -28,6 +29,9 @@ namespace TheFlesh
         public static HediffDef tfInfection_entity;
         public static HediffDef tfMechanitePurgerAdv;
         public static HediffDef tfHoraxWeaken;
+        public static HediffDef FleshPsychicScramble;
+        public static Hediff FleshPsychicUnease;
+        public static Hediff FleshCatatonic;
 
         public static PawnKindDef tfNewborn;
         public static PawnKindDef tfBloater;

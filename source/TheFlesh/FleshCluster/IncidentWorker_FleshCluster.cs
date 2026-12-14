@@ -14,7 +14,7 @@ namespace TheFlesh.FleshCluster
 
         protected override bool CanFireNowSub(IncidentParms parms)
         {
-            return Faction.OfEntities != null && !TheFleshTools.anomalyShutOff() && ((Map)parms.target).listerThings.ThingsOfDef(InternalDefOf.tfFleshClusterCore).Count == 0;
+            return Faction.OfEntities != null && !TheFleshTools.anomalyShutOff() && !((Map)parms.target).Biome.inVacuum && ((Map)parms.target).listerThings.ThingsOfDef(InternalDefOf.tfFleshClusterCore).Count == 0;
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
