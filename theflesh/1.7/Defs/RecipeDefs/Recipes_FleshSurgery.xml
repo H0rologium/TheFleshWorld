@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-
     <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
         <defName>InstalltfTwistGut</defName>
         <label>install twisted stomach</label>
@@ -59,6 +58,35 @@
             <li>Torso</li>
         </appliedOnFixedBodyParts>
         <addsHediff>tfMechanitePurgerAdv</addsHediff>
+    </RecipeDef>
+    
+    <RecipeDef ParentName="SurgeryInstallBodyPartArtificialBase">
+        <defName>InstalltfPropagator</defName>
+        <label>install mechanite propagator</label>
+        <description>Install a mechanite puring lattice.</description>
+        <descriptionHyperlinks>
+            <ThingDef>tfPropagator</ThingDef>
+            <HediffDef>tfMechanitePropagatorHediff</HediffDef>
+        </descriptionHyperlinks>
+        <jobString>Installing mechanite propagation organ.</jobString>
+        <ingredients>
+        <li>
+            <filter>
+            <thingDefs>
+                <li>tfMechPurger</li>
+            </thingDefs>
+            </filter>
+            <count>1</count>
+        </li>
+        </ingredients>
+        <fixedIngredientFilter>
+        <thingDefs>
+            <li>tfMechPurger</li>
+        </thingDefs>
+        </fixedIngredientFilter>
+        <appliedOnFixedBodyParts>
+            <li>Heart</li>
+        </appliedOnFixedBodyParts>
+        <addsHediff>tfMechanitePropagatorHediff</addsHediff>
   </RecipeDef>
-
 </Defs>

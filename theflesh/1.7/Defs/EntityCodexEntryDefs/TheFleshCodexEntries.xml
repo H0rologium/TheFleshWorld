@@ -53,7 +53,7 @@
         <defName>FleshMind</defName>
         <label>Flesh Mind</label>
         <description>In culminations of archotech influence, massive amounts of twisted mechanites can shape mass into Flesh Minds. These horrid entities are a semi-direct extension of Horaxian influence.</description>
-        <category>Ultimate</category>
+        <category>Advanced</category>
         <discoveryType>BecameVisible</discoveryType>
         <uiIconPath>UI/CodexIcons/fleshmindCodexIcon</uiIconPath>
         <linkedThings>
@@ -62,10 +62,27 @@
         <discoveredResearchProjects>
             <li>tfBossDrops</li>
         </discoveredResearchProjects>
+        <orderInCategory>1155</orderInCategory>
+        <hideInPlaystyles>
+            <li>AmbientHorror</li>
+        </hideInPlaystyles>
+    </EntityCodexEntryDef>
+    <EntityCodexEntryDef>
+        <defName>FleshMassiveOrganism</defName>
+        <label>Massive Organism</label>
+        <description>These immense organisms are the result of years of twisted mass culminating deep underground. While the full process is still unknown, the twisted mechanites somehow merge everything together to create one, extremely large organism. While it is too large to fully emerge on the surface, this creature is capable of propagating parts of itself to the surface to feed and reproduce.</description>
+        <category>Ultimate</category>
+        <discoveryType>BecameVisible</discoveryType>
+        <uiIconPath>UI/CodexIcons/fleshclustercoreCodexIcon</uiIconPath>
+        <linkedThings>
+            <li>tfFleshClusterCore</li>
+        </linkedThings>
+        <discoveredResearchProjects>
+            <li>tfClusterDrops</li>
+        </discoveredResearchProjects>
         <orderInCategory>167</orderInCategory>
         <hideInPlaystyles>
             <li>AmbientHorror</li>
         </hideInPlaystyles>
     </EntityCodexEntryDef>
-
 </Defs>

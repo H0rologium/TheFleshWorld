@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+    <ThingDef Name="FleshCoreBuildingBase" ParentName="BuildingNaturalBase" Abstract="True">
+        <filthLeaving>Filth_Fleshmass</filthLeaving>
+        <scatterableOnMapGen>false</scatterableOnMapGen>
+        <useHitPoints>true</useHitPoints>
+        <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+        <altitudeLayer>Building</altitudeLayer>
+        <passability>Impassable</passability>
+        <blockWind>true</blockWind>
+        <fillPercent>0.75</fillPercent>
+        <rotatable>false</rotatable>
+        <soundImpactDefault>Fleshmass_Damaged</soundImpactDefault>
+        <building Inherit="True">
+            <isInert>true</isInert>
+            <claimable>false</claimable>
+            <canBuildNonEdificesUnder>false</canBuildNonEdificesUnder>
+            <deconstructible>false</deconstructible>
+        </building>
+    </ThingDef>
     <!--Core Building-->
     <ThingDef>
         <defName>FleshClusterSpawner</defName>
@@ -25,7 +43,7 @@
             <groundSpawnerLetterText>The shifting terrain has fallen into the depths below, forming a massive hole.\n\nOut of the hole, a large organism has climbed from the depths of the planet. It appears to be some sort of living structure, likely utilizing twisted mechanites to propogate.</groundSpawnerLetterText>
         </building>
     </ThingDef>
-    <ThingDef ParentName="BuildingNaturalBase">
+    <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>tfFleshClusterCore</defName>
         <label>Massive Organism</label>
         <description>A writing, living mass of twisted flesh and mutated bodies. It is large enough that it can barely move on its own, classifying it primarily as a living structure.\n\nIt seems to be able to convert most natural resources into more of its mass using twisted mechanites, giving it very strong propagation capabilities.</description>
@@ -37,26 +55,12 @@
             <graphicClass>Graphic_Single</graphicClass>
             <drawSize>2</drawSize>
         </graphicData>
-        <useHitPoints>true</useHitPoints>
         <tickerType>Rare</tickerType>
-        <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
-        <altitudeLayer>Building</altitudeLayer>
-        <passability>Impassable</passability>
-        <blockWind>true</blockWind>
-        <fillPercent>0.75</fillPercent>
-        <rotatable>false</rotatable>
-        <soundImpactDefault>Fleshmass_Damaged</soundImpactDefault>
         <statBases>
             <Beauty>-40</Beauty>
             <MaxHitPoints>3000</MaxHitPoints>
             <Flammability>0.0</Flammability>
         </statBases>
-        <building>
-            <isInert>true</isInert>
-            <claimable>false</claimable>
-            <canBuildNonEdificesUnder>false</canBuildNonEdificesUnder>
-            <deconstructible>false</deconstructible>
-        </building>
         <killedLeavingsRanges>
             <Meat_Twisted>150~300</Meat_Twisted>
             <Bioferrite>40~120</Bioferrite>
@@ -80,31 +84,57 @@
         </comps>
     </ThingDef>
     <!--Sub buildings-->
-    <ThingDef ParentName="BuildingNaturalBase">
+    <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterSensorNode</defName>
         <label>Living Sensor</label>
         <description>A living mass of neural and olfactory sensors. Linking back to the core, this building acts as an additional way for the organism to observe its surroundings.</description>
-        
+        <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshClusterSensor</thingClass>
+        <category>Building</category>
+        <size>(1,1)</size>
+        <graphicData>
+            <texPath>Things/Building/FleshCluster/ClusterSensorNode</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>1</drawSize>
+        </graphicData>
+        <tickerType>Normal</tickerType>
+        <statBases>
+            <Beauty>-10</Beauty>
+            <MaxHitPoints>200</MaxHitPoints>
+            <Flammability>0.0</Flammability>
+        </statBases>
+        <killedLeavingsRanges>
+            <Meat_Twisted>15~30</Meat_Twisted>
+            <Bioferrite>4~12</Bioferrite>
+        </killedLeavingsRanges>
+        <forceLeavingsAllowed>true</forceLeavingsAllowed>
+        <comps>
+            <li Class="CompProperties_SelfhealHitpoints">
+                <ticksPerHeal>1500</ticksPerHeal>
+            </li>
+            <li Class="TheFlesh.FleshCluster.CompProperties_TriggerDefensesOnSense">
+                
+            </li>
+        </comps>
     </ThingDef>
-    <ThingDef ParentName="BuildingNaturalBase">
+    <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterShriekingPillar</defName>
         <label>Shrieking Pillar</label>
         <description>A pillar of writing, twisted flesh. Many mouths line this mass, constantly letting out inhuman groans and cries. Very unnerving to listen to.</description>
         
     </ThingDef>
-    <ThingDef ParentName="BuildingNaturalBase">
+    <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterGestator</defName>
         <label>Flesh Gestator</label>
         <description>A mound of living tissue designed to use twisted matter to reproduce. Spawns fleshbeasts over an interval.</description>
         
     </ThingDef>
-    <ThingDef ParentName="BuildingNaturalBase">
+    <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterStele</defName>
         <label>Living Steele</label>
         <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. The smaller creatures will split apart when this building is damaged.</description>
         
     </ThingDef>
-    <ThingDef ParentName="BuildingNaturalBase">
+    <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterIntestinalBuilding</defName>
         <label>Writhing Intestine</label>
         <description>A giant intestine. Growing from a Massive Organism, these intestinal tubes run under the ground directly to the core, allowing the Massive Organism to propagate to differing areas quickly.</description>

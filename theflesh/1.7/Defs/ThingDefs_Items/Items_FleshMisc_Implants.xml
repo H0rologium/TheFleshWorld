@@ -31,4 +31,34 @@
         </recipeMaker>
     </ThingDef>
 
+    <ThingDef ParentName="BodyPartBionicBase">
+        <defName>tfPropagator</defName>
+        <label>Mechanite Propagator</label>
+        <description>A housing unit for modified mechanites. These mechanites are capable of utilizing the host's own glucose to defend itself. Triggers by damage, draining hunger or rest to produce defensive fleshbeasts.\n\nIf the host runs out of suitable resources (food and rest), they run the risk of undergoign cardiac arrest.</description>
+        <costList>
+            <Bioferrite>80</Bioferrite>
+            <Shard>4</Shard>
+            <ComponentSpacer>4</ComponentSpacer>
+        </costList>
+        <statBases>
+            <Mass>4</Mass>
+        </statBases>
+        <techHediffsTags>
+            <li>Advanced</li>
+        </techHediffsTags>
+        <tradeTags Inherit="False" />
+        <genericMarketSellable>false</genericMarketSellable>
+        <recipeMaker>
+            <skillRequirements>
+                <Crafting>12</Crafting>
+            </skillRequirements>
+            <unfinishedThingDef>UnfinishedHealthItemGhoul</unfinishedThingDef>
+            <researchPrerequisite>tfClusterDrops</researchPrerequisite>
+            <recipeUsers Inherit="False">
+                <li>BioferriteShaper</li>
+            </recipeUsers>
+            <displayPriority>171</displayPriority>
+        </recipeMaker>
+    </ThingDef>
+
 </Defs>

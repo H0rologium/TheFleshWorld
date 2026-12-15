@@ -30,6 +30,7 @@ namespace TheFlesh
         public static HediffDef tfMechanitePurgerAdv;
         public static HediffDef tfHoraxWeaken;
         public static HediffDef FleshPsychicScramble;
+        public static HediffDef tfDecayingFB;
         public static Hediff FleshPsychicUnease;
         public static Hediff FleshCatatonic;
 

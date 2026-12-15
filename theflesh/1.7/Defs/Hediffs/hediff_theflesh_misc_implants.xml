@@ -21,5 +21,62 @@
         </li>
         </stages>
     </HediffDef>
+    
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>tfMechanitePropagatorHediff</defName>
+        <label>Mechanite Propagator</label>
+        <labelNoun>a mechanite propagator organ</labelNoun>
+        <defaultLabelColor>(190,74,69)</defaultLabelColor>
+        <description>An installed organ constructed to mimick the reproductive capabilities of a massive organism made from horaxian influence. Occasionally drains the body's natural resources to make defensive fleshbeasts when the host is hurt. The host's food is first drained, then rest. If the host attempts to propagate when fully drained of both, they suffer a heart attack</description>
+        <descriptionHyperlinks><ThingDef>tfPropagator</ThingDef></descriptionHyperlinks>
+        <spawnThingOnRemoved>tfPropagator</spawnThingOnRemoved>
+        <comps>
+            <li Class="HediffCompProperties_DisappearsOnDeath" />
+        </comps>
+        <li Class="HediffCompProperties">
+            <compClass>TheFlesh.CompProperties.HediffComp_tfPropagator</compClass>
+        </li>
+        <stages>
+            <hungerRateFactorOffset>-0.15</hungerRateFactorOffset>
+            <statOffsets>
+                <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+                <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+                <ArmorRating_Heat>0.08</ArmorRating_Heat>
+            </statOffsets>
+        </stages>
+    </HediffDef>
 
+    <HediffDef>
+        <defName>tfDecayingFB</defName>
+        <label>decaying</label>
+        <description>This creature is assembled by human means. The lack of understanding relating to dark archotechnology leaves this organism unstable, and it will die in a few hours.</description>
+        <everCurableByItem>false</everCurableByItem>
+        <duplicationAllowed>false</duplicationAllowed>
+        <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
+        <stages>
+        <li>
+            <naturalHealingFactor>0</naturalHealingFactor>
+            <painFactor>0</painFactor>
+            <statFactors>
+                <MeleeCooldownFactor>1.5</MeleeCooldownFactor> <!-- 66% as fast -->
+                <PsychicSensitivity>0</PsychicSensitivity>
+            </statFactors>
+            <statOffsets>
+                <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+                <ComfyTemperatureMax>30</ComfyTemperatureMax>
+                <MinimumContainmentStrength>25</MinimumContainmentStrength>
+                <ToxicResistance>1</ToxicResistance>
+            </statOffsets>
+        </li>
+        </stages>
+        <comps>
+            <li Class="HediffCompProperties_DisappearsAndKills">
+                <compClass>TheFlesh.CompProperties.HediffComp_FleshDecayingHediff</compClass>
+                <disappearsAfterTicks>8000~12000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
+            </li>
+        <li Class="HediffCompProperties_DisappearsOnDeath" />
+        <li Class="HediffCompProperties_AttachPoints" />
+        </comps>
+    </HediffDef>
 </Defs>

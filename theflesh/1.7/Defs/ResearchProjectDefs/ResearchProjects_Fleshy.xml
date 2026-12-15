@@ -45,6 +45,22 @@
     </ResearchProjectDef>
 
     <ResearchProjectDef>
+        <defName>tfClusterDrops</defName>
+        <label>Void Propagation</label>
+        <description>Utilize the abilities of massive organisms made by dark archotech in your own body. Propagate, Produce and Consume just like they do, at a cost.</description>
+        <tab>Anomaly</tab>
+        <prerequisites>
+            <li>SerumSynthesis</li>
+            <li>AdvancedPsychicRituals</li>
+            <li>BioferriteShaping</li>
+        </prerequisites>
+        <knowledgeCost>80</knowledgeCost>
+        <knowledgeCategory>Advanced</knowledgeCategory>
+        <researchViewX>7.50</researchViewX>
+        <researchViewY>6.10</researchViewY>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
         <defName>tfPurgePills</defName>
         <label>Mechanite Pills</label>
         <description>Craft a drug that causes immediate relief from some forms of mechanites, purging them from a user's system.</description>
