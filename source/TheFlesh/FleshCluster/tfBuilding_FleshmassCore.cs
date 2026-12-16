@@ -29,7 +29,6 @@ namespace TheFlesh.FleshCluster
         public int FleshCoreTier {  get { return coreTier; } }
         public int FleshCoreMAXTier { get { return MAX_TIER; } }
         public int PropagationSpawnsThisTier { set { coreTier = value; }  }
-        //public int CurrentTierPropagationSpawns { get { return propagationSpawnsThisTier;}  }
         
         public Lord DefendCoreLord
         {
@@ -43,7 +42,7 @@ namespace TheFlesh.FleshCluster
             }
         }
 
-        private static class FleshCoreSpawnGroups
+        public static class FleshCoreSpawnGroups
         {
             public static readonly List<ThingDef[]> tieredSpawnBuildings = [Array.Empty<ThingDef>(),
             [ThingDefOf.FleshmassSpitter, InternalDefOf.FleshClusterSensorNode],

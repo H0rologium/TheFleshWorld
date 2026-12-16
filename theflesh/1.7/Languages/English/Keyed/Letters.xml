@@ -49,6 +49,7 @@
     <TFClusterHordeTXT>The massive organism is churning, squelching, screaming. It is pulling mass from deep underground, and creating a horde of fleshbeasts to assault you. Prepare yourself!</TFClusterHordeTXT>
     <TFClusterSensorAlerted>A neural sensor has been alerted! The massive organism will respond to defend itself!</TFClusterSensorAlerted>
     <TFClusterConsumeShell>The massive organism has deflected the shell away from itself!</TFClusterConsumeShell>
+    <TFClusterGestatorReproduced>A gestator has created more fleshbeasts from the massive organism!</TFClusterGestatorReproduced>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>
