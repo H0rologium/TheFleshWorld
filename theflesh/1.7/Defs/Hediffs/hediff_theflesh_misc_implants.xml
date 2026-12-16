@@ -27,22 +27,23 @@
         <label>Mechanite Propagator</label>
         <labelNoun>a mechanite propagator organ</labelNoun>
         <defaultLabelColor>(190,74,69)</defaultLabelColor>
+        <hediffClass>HediffWithComps</hediffClass>
         <description>An installed organ constructed to mimick the reproductive capabilities of a massive organism made from horaxian influence. Occasionally drains the body's natural resources to make defensive fleshbeasts when the host is hurt. The host's food is first drained, then rest. If the host attempts to propagate when fully drained of both, they suffer a heart attack</description>
         <descriptionHyperlinks><ThingDef>tfPropagator</ThingDef></descriptionHyperlinks>
         <spawnThingOnRemoved>tfPropagator</spawnThingOnRemoved>
         <comps>
             <li Class="HediffCompProperties_DisappearsOnDeath" />
+            <li Class="TheFlesh.CompProperties.CompProperties_HediffComp_tfPropagator" />
         </comps>
-        <li Class="HediffCompProperties">
-            <compClass>TheFlesh.CompProperties.HediffComp_tfPropagator</compClass>
-        </li>
         <stages>
-            <hungerRateFactorOffset>-0.15</hungerRateFactorOffset>
-            <statOffsets>
-                <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
-                <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
-                <ArmorRating_Heat>0.08</ArmorRating_Heat>
-            </statOffsets>
+            <li>
+                <hungerRateFactorOffset>-0.15</hungerRateFactorOffset>
+                <statOffsets>
+                    <ArmorRating_Sharp>0.08</ArmorRating_Sharp>
+                    <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+                    <ArmorRating_Heat>0.08</ArmorRating_Heat>
+                </statOffsets>
+            </li>
         </stages>
     </HediffDef>
 
@@ -51,6 +52,7 @@
         <label>decaying</label>
         <description>This creature is assembled by human means. The lack of understanding relating to dark archotechnology leaves this organism unstable, and it will die in a few hours.</description>
         <everCurableByItem>false</everCurableByItem>
+        <hediffClass>HediffWithComps</hediffClass>
         <duplicationAllowed>false</duplicationAllowed>
         <keepOnBodyPartRestoration>True</keepOnBodyPartRestoration>
         <stages>

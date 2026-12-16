@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ThoughtDef>
+        <defName>Thought_FleshShriekerHeard</defName>
+        <thoughtClass>Thought_Memory</thoughtClass>
+        <durationDays>2</durationDays>
+        <stackLimit>1</stackLimit>
+        <stages>
+            <li>
+                <label>heard flesh shrieker organ</label>
+                <description>It sounds so horrid! And to think its part of a greater creature... it is abhorrent!</description>
+                <baseMoodEffect>-15</baseMoodEffect>
+            </li>
+        </stages>
+    </ThoughtDef>
+</Defs>

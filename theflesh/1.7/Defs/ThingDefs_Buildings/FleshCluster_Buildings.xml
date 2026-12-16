@@ -88,8 +88,8 @@
         <defName>FleshClusterSensorNode</defName>
         <label>Living Sensor</label>
         <description>A living mass of neural and olfactory sensors. Linking back to the core, this building acts as an additional way for the organism to observe its surroundings.</description>
-        <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshClusterSensor</thingClass>
         <category>Building</category>
+        <thingClass>ThingWithComps</thingClass>
         <size>(1,1)</size>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterSensorNode</texPath>
@@ -112,32 +112,134 @@
                 <ticksPerHeal>1500</ticksPerHeal>
             </li>
             <li Class="TheFlesh.FleshCluster.CompProperties_TriggerDefensesOnSense">
-                
+                <onlyHumanlike>true</onlyHumanlike>
+                <radius>8</radius>
+                <enableAfterTicks>1000</enableAfterTicks>
             </li>
         </comps>
     </ThingDef>
+
     <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterShriekingPillar</defName>
         <label>Shrieking Pillar</label>
         <description>A pillar of writing, twisted flesh. Many mouths line this mass, constantly letting out inhuman groans and cries. Very unnerving to listen to.</description>
-        
+        <category>Building</category>
+        <thingClass>ThingWithComps</thingClass>
+        <tickerType>Normal</tickerType>
+        <size>(1,1)</size>
+        <graphicData>
+            <texPath>Things/Building/FleshCluster/ClusterShriekingPillar</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>1</drawSize>
+        </graphicData>
+        <statBases>
+            <Beauty>-20</Beauty>
+            <MaxHitPoints>600</MaxHitPoints>
+            <Flammability>0.0</Flammability>
+        </statBases>
+        <killedLeavingsRanges>
+            <Meat_Twisted>20~30</Meat_Twisted>
+            <Bioferrite>15~20</Bioferrite>
+        </killedLeavingsRanges>
+        <forceLeavingsAllowed>true</forceLeavingsAllowed>
+        <comps>
+            <li Class="CompProperties_SelfhealHitpoints">
+                <ticksPerHeal>1500</ticksPerHeal>
+            </li>
+            <li Class="TheFlesh.CompProperties.CompProperties_FleshShrieker" />
+        </comps>
     </ThingDef>
     <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterGestator</defName>
         <label>Flesh Gestator</label>
         <description>A mound of living tissue designed to use twisted matter to reproduce. Spawns fleshbeasts over an interval.</description>
-        
+        <category>Building</category>
+        <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshClusterGestator</thingClass>
+        <size>(2,2)</size>
+        <tickerType>Rare</tickerType>
+        <graphicData>
+            <texPath>Things/Building/FleshCluster/ClusterGestator</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>1</drawSize>
+        </graphicData>
+        <statBases>
+            <Beauty>-70</Beauty>
+            <MaxHitPoints>500</MaxHitPoints>
+            <Flammability>0.0</Flammability>
+        </statBases>
+        <killedLeavingsRanges>
+            <Meat_Twisted>50~70</Meat_Twisted>
+            <Bioferrite>12~30</Bioferrite>
+            <HemogenPack MayRequire="Ludeon.Rimworld.Biotech" >1~2</HemogenPack>
+        </killedLeavingsRanges>
+        <forceLeavingsAllowed>true</forceLeavingsAllowed>
+        <comps>
+            <li Class="CompProperties_SelfhealHitpoints">
+                <ticksPerHeal>1750</ticksPerHeal>
+            </li>
+            <li Class="TheFlesh.CompProperties.CompProperties_FleshClusterGestator" />
+        </comps>
     </ThingDef>
     <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterStele</defName>
         <label>Living Steele</label>
-        <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. The smaller creatures will split apart when this building is damaged.</description>
-        
+        <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. The smaller creatures will split apart when this building is destroyed.</description>
+        <category>Building</category>
+        <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshClusterStele</thingClass>
+        <tickerType>Rare</tickerType>
+        <size>(4,4)</size>
+        <graphicData>
+            <texPath>Things/Building/FleshCluster/ClusterStele</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>1</drawSize>
+        </graphicData>
+        <statBases>
+            <Beauty>-50</Beauty>
+            <MaxHitPoints>1200</MaxHitPoints>
+            <Flammability>0.0</Flammability>
+        </statBases>
+        <killedLeavingsRanges>
+            <Meat_Twisted>50~70</Meat_Twisted>
+            <Bioferrite>12~30</Bioferrite>
+            <Shard>2~3</Shard>
+        </killedLeavingsRanges>
+        <forceLeavingsAllowed>true</forceLeavingsAllowed>
+        <comps>
+            <li Class="CompProperties_SelfhealHitpoints">
+                <ticksPerHeal>2500</ticksPerHeal>
+            </li>
+            <li Class="TheFlesh.CompProperties.CompProperties_CatchShells">
+                <lookRadius>12</lookRadius>
+            </li>
+        </comps>
     </ThingDef>
     <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterIntestinalBuilding</defName>
         <label>Writhing Intestine</label>
         <description>A giant intestine. Growing from a Massive Organism, these intestinal tubes run under the ground directly to the core, allowing the Massive Organism to propagate to differing areas quickly.</description>
-        
+        <category>Building</category>
+        <thingClass>ThingWithComps</thingClass>
+        <tickerType>Rare</tickerType>
+        <size>(2,2)</size>
+        <graphicData>
+            <texPath>Things/Building/FleshCluster/ClusterIntestine</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <drawSize>1</drawSize>
+        </graphicData>
+        <statBases>
+            <Beauty>-20</Beauty>
+            <MaxHitPoints>400</MaxHitPoints>
+            <Flammability>0.0</Flammability>
+        </statBases>
+        <killedLeavingsRanges>
+            <Meat_Twisted>30~50</Meat_Twisted>
+            <Bioferrite>8~16</Bioferrite>
+        </killedLeavingsRanges>
+        <forceLeavingsAllowed>true</forceLeavingsAllowed>
+        <comps>
+            <li Class="CompProperties_SelfhealHitpoints">
+                <ticksPerHeal>2250</ticksPerHeal>
+            </li>
+        </comps>
     </ThingDef>
 </Defs>

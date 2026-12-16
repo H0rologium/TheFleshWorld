@@ -25,14 +25,15 @@ namespace TheFlesh
 
         public static FactionDef SWBioDivision;
 
+        public static HediffDef HeartAttack;
         public static HediffDef tfInfection;
         public static HediffDef tfInfection_entity;
         public static HediffDef tfMechanitePurgerAdv;
         public static HediffDef tfHoraxWeaken;
         public static HediffDef FleshPsychicScramble;
-        public static HediffDef tfDecayingFB;
-        public static Hediff FleshPsychicUnease;
-        public static Hediff FleshCatatonic;
+        public static HediffDef tfDecayingFB; 
+        public static HediffDef FleshPsychicUnease;
+        public static HediffDef FleshCatatonic;
 
         public static PawnKindDef tfNewborn;
         public static PawnKindDef tfBloater;
@@ -47,5 +48,7 @@ namespace TheFlesh
         public static EffecterDef tFleshMindDeath;
 
         public static DutyDef DefendFleshClusterCore;
+
+        public static ThoughtDef Thought_FleshShriekerHeard;
     }
 }
