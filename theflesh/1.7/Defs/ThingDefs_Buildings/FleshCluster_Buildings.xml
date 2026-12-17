@@ -79,7 +79,7 @@
                 <ticksPerHeal>500</ticksPerHeal> <!-- 60k ticks = 1 day -->
             </li>
             <li Class="TheFlesh.CompProperties.CompProperties_FleshClusterCore">
-                <ticksUntilPropagation>500</ticksUntilPropagation>
+                <ticksUntilPropagation>250</ticksUntilPropagation>
             </li>
         </comps>
     </ThingDef>
@@ -89,7 +89,7 @@
         <label>Living Sensor</label>
         <description>A living mass of neural and olfactory sensors. Linking back to the core, this building acts as an additional way for the organism to observe its surroundings.</description>
         <category>Building</category>
-        <thingClass>ThingWithComps</thingClass>
+        <thingClass>Building</thingClass>
         <size>(1,1)</size>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterSensorNode</texPath>
@@ -218,7 +218,7 @@
         <label>Writhing Intestine</label>
         <description>A giant intestine. Growing from a Massive Organism, these intestinal tubes run under the ground directly to the core, allowing the Massive Organism to propagate to differing areas quickly.</description>
         <category>Building</category>
-        <thingClass>ThingWithComps</thingClass>
+        <thingClass>Building</thingClass>
         <tickerType>Rare</tickerType>
         <size>(2,2)</size>
         <graphicData>

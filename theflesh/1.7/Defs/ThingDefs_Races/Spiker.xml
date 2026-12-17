@@ -63,7 +63,7 @@
             <requiresHoldingPlatform>true</requiresHoldingPlatform>
         </li>
         <li Class="CompProperties_ProducesBioferrite">
-            <bioferriteDensity>2</bioferriteDensity>
+            <bioferriteDensity>1</bioferriteDensity>
         </li>
         </comps>
         <tools>

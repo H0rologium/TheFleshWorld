@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <ThingDef ParentName="PawnFlyerBase">
+        <defName>tfFleshbeastEmergenceFlyer</defName>
+        <pawnFlyer>
+            <flightDurationMin>0.001</flightDurationMin>
+            <flightSpeed>2040</flightSpeed>
+            <stunDurationTicksRange>10~20</stunDurationTicksRange>
+        </pawnFlyer>
+    </ThingDef>
+</Defs>

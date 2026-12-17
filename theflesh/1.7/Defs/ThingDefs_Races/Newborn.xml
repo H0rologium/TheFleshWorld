@@ -6,7 +6,7 @@
         <description>A monstrous creature that resembles a massive, painfully swollen mound of mass with randomly reconfigured body parts. Near its top is a stretched face that watches its victim with dead eyes. While resembling a gorehulk, newborns have no developed organ to launch spikes, instead their newly twisted bodies excel at finding and lashing out at the nearest target. These creatures are directly aligned with the will of Horax, and are regarded as some sort of natural enemy to other flesh beasts.</description>
         <statBases>
             <MoveSpeed>4.4</MoveSpeed>
-            <MinimumContainmentStrength>70</MinimumContainmentStrength>
+            <MinimumContainmentStrength>90</MinimumContainmentStrength>
             <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
             <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
         </statBases>
@@ -52,11 +52,11 @@
             <frequencyTicks>160000</frequencyTicks>
             <knowledgeCategory>Basic</knowledgeCategory>
             <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
-            <anomalyKnowledge>2</anomalyKnowledge>
+            <anomalyKnowledge>1</anomalyKnowledge>
             <requiresHoldingPlatform>true</requiresHoldingPlatform>
             </li>
             <li Class="CompProperties_ProducesBioferrite">
-                <bioferriteDensity>1</bioferriteDensity>
+                <bioferriteDensity>2</bioferriteDensity>
             </li>
         </comps>
         <tools>

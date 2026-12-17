@@ -14,7 +14,7 @@ namespace TheFlesh.FleshCluster
             }
         }
 
-        private const int PROPAGATION_RESET_BASETICKS = 60000;
+        private const int PROPAGATION_RESET_BASETICKS = 50000;
 
         private int nextPropagationTicks;
 

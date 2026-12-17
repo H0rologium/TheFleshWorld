@@ -23,6 +23,7 @@
             <li Class="HediffCompProperties_DisappearsOnDeath" />
             <li Class="HediffCompProperties_Disappears">
                 <disappearsAfterTicks>15000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
             </li>
             <li Class="HediffCompProperties_RecoveryThought">
                 <thought>VoidCatharsis</thought>
@@ -52,6 +53,7 @@
         <comps>
             <li Class="HediffCompProperties_Disappears">
                 <disappearsAfterTicks>18000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
             </li>
             <li Class="HediffCompProperties_DisappearsOnDeath" />
             <li Class="HediffCompProperties_RecoveryThought">
@@ -84,6 +86,7 @@
             </li>
             <li Class="HediffCompProperties_Disappears">
                 <disappearsAfterTicks>22000</disappearsAfterTicks>
+                <showRemainingTime>true</showRemainingTime>
             </li>
             <li Class="HediffCompProperties_DisappearsOnDeath" />
         </comps>

@@ -39,7 +39,6 @@ namespace TheFlesh.Abilities
             {
                 if (!(thingg.Spawned && !thingg.Suspended && thingg.HasThingCategory(ThingCategoryDefOf.MeatRaw) && (thingg.stackCount > 9)))
                 {
-                    //Log.Error($"Thing did not meet criteria! Spawned: {thingg.Spawned} Suspended: {thingg.Suspended} Category: {thingg.HasThingCategory(ThingCategoryDefOf.MeatRaw)} Stackcount: {(thingg.stackCount > 9)}");
                     if (throwMessages)
                     {
                         Messages.Message("AbilityOrganShapeDeniedThing".Translate(), thingg, MessageTypeDefOf.RejectInput, true);

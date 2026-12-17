@@ -1,5 +1,6 @@
 ﻿using Verse;
 using HarmonyLib;
+using RimWorld;
 
 namespace TheFlesh
 {
@@ -33,8 +34,8 @@ namespace TheFlesh
             {
                 if (__instance == null || dinfo.Instigator == null) return;
                 if (TheFleshTools.anomalyShutOff(true)) return;
-                if (dinfo.Def.isRanged || dinfo.Def.isExplosive) return;
-                if (TheFleshTools.isInfectible(__instance)) return;
+                if (dinfo.Def.isRanged || dinfo.Def.isExplosive || dinfo.Def == DamageDefOf.AcidBurn) return;
+                if (!TheFleshTools.isInfectible(__instance)) return;
                 if (!TheFlesh.settings.spreadonHit._Value) return;
                 if (TheFlesh.settings.onlySpreadOnBleed._Value && !(__instance.health.hediffSet.BleedRateTotal > 0f)) return;
                 if (!Rand.Chance(TheFlesh.settings.chanceperhitToApply._Value)) return;

@@ -73,7 +73,7 @@
         <li>
             <filter>
             <thingDefs>
-                <li>tfMechPurger</li>
+                <li>tfPropagator</li>
             </thingDefs>
             </filter>
             <count>1</count>
@@ -81,7 +81,7 @@
         </ingredients>
         <fixedIngredientFilter>
         <thingDefs>
-            <li>tfMechPurger</li>
+            <li>tfPropagator</li>
         </thingDefs>
         </fixedIngredientFilter>
         <appliedOnFixedBodyParts>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <WorkGiverDef>
+        <defName>TakeHemogenOutOfExtractor</defName>
+        <label>take hemogen out of hemogen extractor</label>
+        <giverClass>TheFlesh.WorkGiver_TakeHemogenOutOfExtractor</giverClass>
+        <workType>Hauling</workType>
+        <verb>take hemogen</verb>
+        <gerund>taking hemogen from</gerund>
+        <priorityInType>22</priorityInType>
+        <requiredCapacities>
+            <li>Manipulation</li>
+        </requiredCapacities>
+        <canBeDoneByMechs>true</canBeDoneByMechs>
+    </WorkGiverDef>
+</Defs>

@@ -42,7 +42,7 @@
     <TFClusterTreeBurstText>The Massive Organism's influence has reached the roots of nearby harbinger trees. All harbinger trees will reshape into horrid mutated extensions of the Massive Organism</TFClusterTreeBurstText>
     <TFClusterWildWander>A group of infected wild men have been drawn to the Massive Organism's area!</TFClusterWildWander>
     <TFClusterPsychicScrambleLBL>Psychic Disturbance</TFClusterPsychicScrambleLBL>
-    <TFClusterPsychicScramble>It seems the Massive Organism has developed a psychic organ. It just emitted a psychic pulse that can mess with the minds of your colonists.\n\nThose with higher psychic sensitivity will be MUCH more affected by this.</TFClusterPsychicScramble>
+    <TFClusterPsychicScramble>It seems the Massive Organism has developed a psychic organ. It just emitted a psychic pulse that can mess with the minds of your colonists.\n\nThose with higher psychic sensitivity will be more strongly affected by this.</TFClusterPsychicScramble>
     <TFClusterCatatonicLBL>Catatonic: {0}</TFClusterCatatonicLBL>
     <TFClusterCatatonicText>{0} has fallen catatonic due to an intense psychic attack! It should wear off in a few hours.</TFClusterCatatonicText>
     <TFClusterHorde>Fleshbeast Horde</TFClusterHorde>
@@ -50,6 +50,7 @@
     <TFClusterSensorAlerted>A neural sensor has been alerted! The massive organism will respond to defend itself!</TFClusterSensorAlerted>
     <TFClusterConsumeShell>The massive organism has deflected the shell away from itself!</TFClusterConsumeShell>
     <TFClusterGestatorReproduced>A gestator has created more fleshbeasts from the massive organism!</TFClusterGestatorReproduced>
+    <TFClusterSensorRadiusLabel>Detection radius</TFClusterSensorRadiusLabel>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>

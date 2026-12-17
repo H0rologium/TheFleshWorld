@@ -28,7 +28,7 @@ namespace TheFlesh.FleshCluster
 
         public int FleshCoreTier {  get { return coreTier; } }
         public int FleshCoreMAXTier { get { return MAX_TIER; } }
-        public int PropagationSpawnsThisTier { set { coreTier = value; }  }
+        public int PropagationSpawnsThisTier { get { return this.propagationSpawnsThisTier; } set { this.propagationSpawnsThisTier = value; }  }
         
         public Lord DefendCoreLord
         {
@@ -83,18 +83,21 @@ namespace TheFlesh.FleshCluster
         {
             private delegate void Afflict_Callbacks(Map map, int tier);
 
-            public static void TryAffliction(int tier, Map map)
+            public static void TryAffliction(int tier, Map map, bool forceRaidResult = false)
             {
                 //Afflictions by increasing roughness
                 IntRange roughness = tier == 1 ? IntRange.Zero : new IntRange(0, tier - 1);
-                Afflict_Callbacks afflictions = Afflict_Animal;
-                afflictions += Afflict_BurstTrees;
-                afflictions += Afflict_WildMenInfected;
-                afflictions += Afflict_PsychicUnease;
-                afflictions += Afflict_HordeRaids;
+                Afflict_Callbacks afflictions = forceRaidResult ? Afflict_HordeRaids : Afflict_Animal;
+                if (!forceRaidResult)
+                {
+                    afflictions += Afflict_BurstTrees;
+                    afflictions += Afflict_WildMenInfected;
+                    afflictions += Afflict_PsychicUnease;
+                    afflictions += Afflict_HordeRaids;
+                }
                 //As tiers go up the minimum 'worst' affliction should be raised
                 Delegate[] randAffliction = afflictions.GetInvocationList();
-                randAffliction[Math.Clamp(roughness.RandomInRange,(tier > 3) ? tier - 2 : 0, randAffliction.Length)].DynamicInvoke([map,tier]);
+                randAffliction[forceRaidResult ? 0 : Math.Clamp(roughness.RandomInRange,(tier > 3) ? tier - 2 : 0, randAffliction.Length)].DynamicInvoke([map,tier]);
             }
 
             private static void Afflict_Animal(Map map, int tier)
@@ -116,6 +119,7 @@ namespace TheFlesh.FleshCluster
             private static void Afflict_BurstTrees(Map map, int tier)
             {
                 List<Thing> trees = map.listerThings.ThingsOfDef(ThingDefOf.Plant_TreeHarbinger);
+                if (trees.Count == 0) return;
                 Find.LetterStack.ReceiveLetter("TFClusterTreeBurstLabel".Translate(), "TFClusterTreeBurstText".Translate(),trees.Count >= 5 ? LetterDefOf.ThreatBig : LetterDefOf.ThreatSmall,null,0,true);
                 foreach (Thing tree in trees)
                 {
@@ -129,7 +133,6 @@ namespace TheFlesh.FleshCluster
                     Thing nxt = ThingMaker.MakeThing(InternalDefOf.FleshClusterShriekingPillar);
                     nxt.SetFaction(Faction.OfEntities);
                     GenSpawn.Spawn(nxt, treePos, map, WipeMode.Vanish);
-                    Task.Delay(Rand.Range(50, 100));
                 }
             }
 
@@ -150,10 +153,15 @@ namespace TheFlesh.FleshCluster
                         result.SetFaction(null, null);
                         GenSpawn.Spawn(result, nextWalkinCell, map, WipeMode.VanishOrMoveAside);
                         FleshbeastUtility.TryGiveMutation(result, HediffDefOf.FleshWhip);
+                        Hediff bloodHediff = result.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
                         FleshbeastUtility.TryGiveMutation(result, HediffDefOf.FleshWhip);
                         FleshbeastUtility.TryGiveMutation(result, HediffDefOf.FleshmassStomach);
+                        //Adding mutations causes bloodloss so this should really never be null
+                        if (bloodHediff != null) result.health.RemoveHediff(bloodHediff);
                         FleshbeastUtility.TryGiveMutation(result, HediffDefOf.FleshmassLung);
                         FleshbeastUtility.TryGiveMutation(result, HediffDefOf.FleshmassLung);
+                        bloodHediff = result.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+                        if (bloodHediff != null) result.health.RemoveHediff(bloodHediff);
                         TheFleshTools.TryInfectPawn(result);
                         TheFleshTools.TryAddSeverity(result, 0.8f);
                     }
@@ -165,7 +173,9 @@ namespace TheFlesh.FleshCluster
             {
                 Find.LetterStack.ReceiveLetter("TFClusterPsychicScrambleLBL".Translate(), "TFClusterPsychicScramble".Translate(), LetterDefOf.ThreatSmall, null, 0, true);
 
-                List<Pawn> localPawns = map.mapPawns.FreeColonistsAndPrisoners.Where((Pawn p) => p.Spawned).ToList();
+                List<Pawn> localPawns = map.mapPawns.FreeColonistsAndPrisoners.Where((Pawn p) => p.Spawned && 
+                !(p.health.hediffSet.HasHediff(InternalDefOf.FleshPsychicUnease) || p.health.hediffSet.HasHediff(InternalDefOf.FleshPsychicScramble) || p.health.hediffSet.HasHediff(InternalDefOf.FleshCatatonic))
+                ).ToList();
                 foreach (Pawn p in localPawns)
                 {
                     float psySensitivity = p.GetStatValue(StatDefOf.PsychicSensitivity, true);
@@ -179,12 +189,10 @@ namespace TheFlesh.FleshCluster
                         p.health.AddHediff(InternalDefOf.FleshCatatonic);
                         Find.LetterStack.ReceiveLetter("TFClusterCatatonicLBL".Translate(p.Name.ToString()), "TFClusterCatatonicText".Translate(p.Name.ToString()), LetterDefOf.ThreatSmall,new LookTargets(p));
                     }
-                    
-                    Task.Delay(new IntRange(125, 250).RandomInRange);
                 }
             }
             /// <summary>
-            /// Only runs when at max tier and the affliction is rolled.
+            /// Only runs when at max tier and the affliction is rolled. Or when TryAffliction is called with the 'forceRaidResult' parameter set to true.
             /// </summary>
             /// <param name="map">Map where the flesh core resides</param>
             /// <param name="tier">core tier. redundant.</param>
@@ -195,10 +203,9 @@ namespace TheFlesh.FleshCluster
                 //Step 2 multiplies result by tier. So 4*5 = 20
                 //Step 3 adds a random amount of extra spawns between 1 - (tier) so ~23
                 int spawnCount = ((int)(Math.Round(WealthUtility.PlayerWealth / 30000f)) * tier) + new IntRange(1, tier * 2).RandomInRange;
-                List<PawnKindDef> fleshbeasts = GenerateFleshbeastHordeKinds(spawnCount,tier);
-                List<PawnFlyer> flyers = new List<PawnFlyer>();
-                List<IntVec3> flyerCells = new List<IntVec3>();
-                List<Building> potentialSpawnPoints = map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.FleshClusterIntestinalBuilding).Concat(map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.tfFleshClusterCore)).ToList();
+                List<PawnKindDef> fleshbeasts = GenerateFleshbeastHordeKinds(spawnCount);
+                PawnFlyer flyer = new PawnFlyer();
+                List<Building> potentialSpawnPoints = TheFleshTools.FindValidSpawnBuildings(map);
                 int pawnCountToSpawn = fleshbeasts.Count();
                 if (pawnCountToSpawn > 0 && potentialSpawnPoints.Find((Building b) => b.def == InternalDefOf.tfFleshClusterCore) != null) Find.LetterStack.ReceiveLetter("TFClusterHorde".Translate(), "TFClusterHordeTXT".Translate(),LetterDefOf.ThreatBig,new LookTargets(potentialSpawnPoints.Find((Building b) => b.def == InternalDefOf.tfFleshClusterCore)));
                 while (pawnCountToSpawn > 0)
@@ -209,22 +216,21 @@ namespace TheFlesh.FleshCluster
                     IntVec3 randomCell = cellRect.RandomCell;
                     PawnGenerationRequest pgr = new(fleshbeasts.PopFront(), Faction.OfEntities);
                     Pawn requestedPawn = PawnGenerator.GeneratePawn(pgr);
-                    GenSpawn.Spawn(requestedPawn, chosenSpawnPoint, map, WipeMode.Vanish);
                     IntVec3 iv3;
                     CellFinder.TryFindRandomCellNear(chosenSpawnPoint, map, (chosenBuilding.def.size.x / 2) + (chosenBuilding.def == InternalDefOf.tfFleshClusterCore ? PROP_CORE_PAWN_SPAWN_RADIUS_CELLS : chosenBuilding.def.size.x / 2),
                         ((IntVec3 cell) => !cell.Fogged(map) && cell.Walkable(map) && !cell.Impassable(map)),
                         out iv3, -1);
                     requestedPawn.rotationTracker.FaceCell(iv3);
-                    flyers.Add(PawnFlyer.MakeFlyer(ThingDefOf.PawnFlyer_Stun, requestedPawn, iv3, null, null, false, new UnityEngine.Vector3?(randomCell.ToVector3() + new UnityEngine.Vector3(0f, 0f, -1f)), null, default(LocalTargetInfo)));
-                    flyerCells.Add(randomCell);
-                    requestedPawn.lord = LordMaker.MakeNewLord(Faction.OfEntities, new LordJob_FleshbeastAssault(), map, null);
+                    flyer = PawnFlyer.MakeFlyer(InternalDefOf.tfFleshbeastEmergenceFlyer, requestedPawn, iv3, null, null, false, new UnityEngine.Vector3?(randomCell.ToVector3() + new UnityEngine.Vector3(0f, 0f, -1f)), null, default(LocalTargetInfo));
+                    GenSpawn.Spawn(requestedPawn, chosenSpawnPoint, map, WipeMode.Vanish);
+                    LordMaker.MakeNewLord(Faction.OfEntities, new LordJob_FleshbeastAssault(), map, new List<Pawn> { requestedPawn });
                     SoundDefOf.Pawn_Fleshbeast_EmergeFromPitGate.PlayOneShot(chosenBuilding);
                     pawnCountToSpawn--;
                     Task.Delay(tier);
                 }
             }
 
-            private static List<PawnKindDef> GenerateFleshbeastHordeKinds(int count, int tier)
+            private static List<PawnKindDef> GenerateFleshbeastHordeKinds(int count)
             {
                 PawnKindDef[] possibleKinds = { PawnKindDefOf.Fingerspike, InternalDefOf.tfSpiker, PawnKindDefOf.Trispike, PawnKindDefOf.Toughspike, InternalDefOf.tfBloater, PawnKindDefOf.Bulbfreak, InternalDefOf.tfNewborn, InternalDefOf.tfFleshHulk };
                 List<PawnKindDef> result = new List<PawnKindDef>();
@@ -255,6 +261,8 @@ namespace TheFlesh.FleshCluster
             {
                 Propagation_Affliction.TryAffliction(this.coreTier, base.Map);
             }
+            if (this.coreTier >= MAX_TIER && this.propagationSpawnsThisTier > MAX_TIER)
+                Propagation_Affliction.TryAffliction(this.coreTier, base.Map, true);
             //Extra goodies for tiers
             switch (this.coreTier)
             {
@@ -266,9 +274,9 @@ namespace TheFlesh.FleshCluster
                 case 0:
                     Propagate_SpawnProtectiveWalls(this);
                     Propagate_DeterminePowerFromWealth();
-                    return true;
+                    break;
                 default:
-                    return true;
+                    break;
             }
             ThingDef[] propBuildings = FleshCoreSpawnGroups.randomPropBuildingSpawnsPerTier[this.coreTier];
             PawnKindDef[] propPawns = FleshCoreSpawnGroups.randomPropPawnSpawnsPerTier[this.coreTier];
@@ -331,6 +339,7 @@ namespace TheFlesh.FleshCluster
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("TFCoreTierLBL".Translate(this.FleshCoreTier));
+            if (Prefs.DevMode) sb.AppendLine($"DEVMODE: Props This Tier: {this.propagationSpawnsThisTier}".Colorize(ColoredText.FactionColor_Hostile));
             sb.Append(base.GetInspectString());
             return sb.ToString();
         }
@@ -348,7 +357,8 @@ namespace TheFlesh.FleshCluster
             if (this.coreTier < this.FleshCoreMAXTier)
             {
                 if (!isSilent) Propagate_SendOverheadMessage("TFCoreTierUp".Translate());
-                coreTier++;
+                this.coreTier++;
+                this.propagationSpawnsThisTier = 0;
                 Propagate_TrySpawnTieredThingsFor(this.FleshCoreTier);
             }
             else
@@ -360,7 +370,7 @@ namespace TheFlesh.FleshCluster
         private void Propagate_SendOverheadMessage(string msg)
         {
             var looktarget = new LookTargets(this);
-            Messages.Message(msg,looktarget,MessageTypeDefOf.NegativeEvent,false);
+            Messages.Message(msg,looktarget,MessageTypeDefOf.NegativeEvent,true);
         }
 
         /// <summary>
@@ -390,20 +400,20 @@ namespace TheFlesh.FleshCluster
         private void Propagate_TrySpawnBuildingsFor(ThingDef[] buildings)
         {
             int iter = 0;
-            int ADDITIONAL_SPAWN_OFFSET = 2;
             while (buildings.Length > iter)
             {
-                Thing nxt = ThingMaker.MakeThing(buildings[iter]);
+                ThingDef curBuilding = buildings[iter];
+                Thing nxt = ThingMaker.MakeThing(curBuilding);
                 iter++;
                 nxt.SetFaction(Faction.OfEntities);
                 IntVec3 coreCell = this.Position;
                 IntVec3 nearestViable;
-                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier) + this.propagationSpawnsThisTier + ADDITIONAL_SPAWN_OFFSET), ((IntVec3 c) => Propagate_IsValidCellToPropagateTo(c)),out nearestViable))
+                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier) + this.propagationSpawnsThisTier), ((IntVec3 c) => Propagate_IsValidCellToPropagateTo(c)),out nearestViable))
                 {
                     GenSpawn.Spawn(nxt,nearestViable,this.Map,WipeMode.VanishOrMoveAside);
+                    Propagate_CreateEffectsForBuildingSpawn(nearestViable);
+                    if (curBuilding == ThingDefOf.FleshmassSpitter) Propagate_SpawnProtectiveWalls((Building)nxt);
                 }
-                Task.Delay(Rand.Range(50,100));//Delay sound AND next building spawn, both for performance and to look a little better 
-                Propagate_CreateEffectsForBuildingSpawn(nearestViable);
             }
         }
 
@@ -414,31 +424,27 @@ namespace TheFlesh.FleshCluster
 
         private void Propagate_TrySpawnPawnsFor(PawnKindDef[] pawns)
         {
-            List<PawnFlyer> flyers = new List<PawnFlyer>();
-            List<IntVec3> flyerCells = new List<IntVec3>();
+            PawnFlyer flyer = new PawnFlyer();
             List<PawnKindDef> spawnPawns = pawns.ToList();
-            List<Building> potentialSpawnPoints = base.Map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.FleshClusterIntestinalBuilding).Concat(base.Map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.tfFleshClusterCore)).ToList();
+            List<Building> potentialSpawnPoints = TheFleshTools.FindValidSpawnBuildings(base.Map);
             int pawnCountToSpawn = pawns.Length;
             while (pawnCountToSpawn > 0)
             {
                 Building chosenBuilding = potentialSpawnPoints.RandomElement();
                 IntVec3 chosenSpawnPoint = chosenBuilding.Position;
-                CellRect cellRect = GenAdj.OccupiedRect(chosenSpawnPoint, Rot4.North, chosenBuilding.def.Size).ContractedBy(2);
+                CellRect cellRect = GenAdj.OccupiedRect(chosenSpawnPoint, Rot4.North, chosenBuilding.def.Size);
                 IntVec3 randomCell = cellRect.RandomCell;
                 PawnGenerationRequest pgr = new(spawnPawns.PopFront(), base.Faction);
                 Pawn requestedPawn = PawnGenerator.GeneratePawn(pgr);
-                GenSpawn.Spawn(requestedPawn, chosenSpawnPoint, base.Map, WipeMode.Vanish);
-                this.defendCoreLord.AddPawn(requestedPawn);
                 IntVec3 iv3;
-                CellFinder.TryFindRandomCellNear(chosenSpawnPoint, base.Map, (chosenBuilding.def.size.x / 2) + (chosenBuilding.def == InternalDefOf.tfFleshClusterCore ? PROP_CORE_PAWN_SPAWN_RADIUS_CELLS : chosenBuilding.def.size.x/2),
+                CellFinder.TryFindRandomCellNear(chosenSpawnPoint, base.Map, (chosenBuilding.def.size.x / 2) + (chosenBuilding.def == InternalDefOf.tfFleshClusterCore ? PROP_CORE_PAWN_SPAWN_RADIUS_CELLS : chosenBuilding.def.size.x / 2),
                     ((IntVec3 cell) => !cell.Fogged(base.Map) && cell.Walkable(base.Map) && !cell.Impassable(base.Map)),
                     out iv3, -1);
-                requestedPawn.rotationTracker.FaceCell(iv3);
-                flyers.Add(PawnFlyer.MakeFlyer(ThingDefOf.PawnFlyer_Stun, requestedPawn, iv3, null, null, false, new UnityEngine.Vector3?(randomCell.ToVector3() + new UnityEngine.Vector3(0f, 0f, -1f)), null, default(LocalTargetInfo)));
-                flyerCells.Add(randomCell);
+                flyer = PawnFlyer.MakeFlyer(InternalDefOf.tfFleshbeastEmergenceFlyer, requestedPawn, iv3, null, null, false, new UnityEngine.Vector3?(randomCell.ToVector3() + new UnityEngine.Vector3(0f, 0f, -1f)), null, default(LocalTargetInfo));
+                GenSpawn.Spawn(flyer, randomCell, base.Map, WipeMode.Vanish);
+                this.DefendCoreLord.AddPawn(requestedPawn);
                 SoundDefOf.Pawn_Fleshbeast_EmergeFromPitGate.PlayOneShot(chosenBuilding);
                 pawnCountToSpawn--;
-                Task.Delay(5);
             }
         }
 
@@ -476,7 +482,7 @@ namespace TheFlesh.FleshCluster
             while (skips > 0)
             {
                 skips--;
-                Task.Delay(400);
+                Task.Delay(100);
                 Propagate_TriggerNextTier(true);
             }
         }

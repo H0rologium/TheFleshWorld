@@ -56,8 +56,8 @@
         </prerequisites>
         <knowledgeCost>80</knowledgeCost>
         <knowledgeCategory>Advanced</knowledgeCategory>
-        <researchViewX>7.50</researchViewX>
-        <researchViewY>6.10</researchViewY>
+        <researchViewX>6.50</researchViewX>
+        <researchViewY>1.90</researchViewY>
     </ResearchProjectDef>
 
     <ResearchProjectDef>

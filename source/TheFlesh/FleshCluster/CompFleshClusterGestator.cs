@@ -37,10 +37,19 @@ namespace TheFlesh.FleshCluster
             Scribe_Values.Look<int>(ref nextSpawnTicks, "gestatorNextSpawnTicks", 0, false);
         }
 
-        public override void Initialize(Verse.CompProperties props)
+        public override void PostSpawnSetup(bool respawningAfterLoad)
         {
-            base.Initialize(props);
-            ResetSpawnCooldown();
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (respawningAfterLoad)
+            {
+                this.cachedCore = FindCoreBuilding();
+                this.deactivated = this.cachedCore == null;
+            }
+            else
+            {
+
+                ResetSpawnCooldown();
+            }
         }
 
         public override void CompTickRare()

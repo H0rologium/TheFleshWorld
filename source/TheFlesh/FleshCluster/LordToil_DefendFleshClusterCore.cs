@@ -7,7 +7,7 @@ namespace TheFlesh.FleshCluster
 {
     public class LordToil_DefendFleshClusterCore : LordToil
     {
-        private const int LOITER_RAD_BASE_CELLS = 30;
+        private const int LOITER_RAD_BASE_CELLS = 12;
         private const int LOITER_MULT_PER_TIER = 8;
         private const int SWITCH_DEFEND_POINT_INTERVAL_TICKS = 3600;
         public LordToilData data; 
@@ -65,8 +65,8 @@ namespace TheFlesh.FleshCluster
             iv3 = (i == 100 || iv3 == IntVec3.Invalid) ? this.Data.core.Position : iv3;
             pawn.mindState.duty = new PawnDuty(InternalDefOf.DefendFleshClusterCore, iv3, -1f);
             pawn.mindState.duty.focusSecond = iv3;
-            pawn.mindState.duty.radius = LOITER_RAD_BASE_CELLS+(this.Data.core.FleshCoreTier*LOITER_MULT_PER_TIER);
-            pawn.mindState.duty.wanderRadius = (LOITER_RAD_BASE_CELLS + this.Data.core.FleshCoreTier);
+            pawn.mindState.duty.radius = LOITER_RAD_BASE_CELLS;
+            pawn.mindState.duty.wanderRadius = LOITER_RAD_BASE_CELLS;
         }
 
         public override void Notify_PawnDamaged(Pawn victim, DamageInfo dinfo)

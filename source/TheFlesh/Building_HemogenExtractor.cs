@@ -1,6 +1,4 @@
 ﻿using RimWorld;
-using System;
-using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEngine;
@@ -272,7 +270,6 @@ namespace TheFlesh
             thing.stackCount = num;
             return thing;
         }
-
         private void EjectContents()
         {
             Thing thing = this.TakeOutHemogen();
@@ -296,7 +293,7 @@ namespace TheFlesh
         public float storedHemogenPacks;
         public bool unloadingEnabled = true;
         private bool initalized;
-        private const int HaulingThreshold = 7;
+        private const int HaulingThreshold = 3;
         private const float MaxCapacity = 10f;
         private CompFacility facilityComp;
         private CompPowerTrader powerComp;

@@ -22,6 +22,7 @@ namespace TheFlesh
         public static ThingDef FleshClusterGestator;
         public static ThingDef FleshClusterStele;
         public static ThingDef FleshClusterIntestinalBuilding;
+        public static ThingDef HemogenExtractor;
 
         public static FactionDef SWBioDivision;
 
@@ -50,5 +51,9 @@ namespace TheFlesh
         public static DutyDef DefendFleshClusterCore;
 
         public static ThoughtDef Thought_FleshShriekerHeard;
+
+        public static ThingDef tfFleshbeastEmergenceFlyer;
+
+        public static JobDef TakeHemogenOutOfExtractor;
     }
 }

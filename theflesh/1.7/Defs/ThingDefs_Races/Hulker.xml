@@ -6,7 +6,7 @@
         <description>Sometimes, behaviour has been observed where multiple wounded fleshbeasts will merge their mass together. They apparently do this as a way to restore bodily function, however the resulting fleshbeast is a combination of multiple smaller creatures. This phenomena creates what is known as a Flesh Hulk. While acting in unison, significant damage can make the fleshbeasts break apart again.</description>
         <statBases>
             <MoveSpeed>2.11</MoveSpeed>
-            <MinimumContainmentStrength>100</MinimumContainmentStrength>
+            <MinimumContainmentStrength>150</MinimumContainmentStrength>
             <ToxicResistance>0.8</ToxicResistance>
             <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
             <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
@@ -51,7 +51,7 @@
         <li Class="CompProperties_Studiable">
             <frequencyTicks>120000</frequencyTicks>
             <knowledgeCategory>Advanced</knowledgeCategory>
-            <anomalyKnowledge>2</anomalyKnowledge>
+            <anomalyKnowledge>1</anomalyKnowledge>
             <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
             <requiresHoldingPlatform>true</requiresHoldingPlatform>
         </li>

@@ -72,7 +72,9 @@
         <label>Massive Organism</label>
         <description>These immense organisms are the result of years of twisted mass culminating deep underground. While the full process is still unknown, the twisted mechanites somehow merge everything together to create one, extremely large organism. While it is too large to fully emerge on the surface, this creature is capable of propagating parts of itself to the surface to feed and reproduce.</description>
         <category>Ultimate</category>
-        <discoveryType>BecameVisible</discoveryType>
+        <provocationIncidents>
+            <li>theFleshCluster</li>
+        </provocationIncidents>
         <uiIconPath>UI/CodexIcons/fleshclustercoreCodexIcon</uiIconPath>
         <linkedThings>
             <li>tfFleshClusterCore</li>

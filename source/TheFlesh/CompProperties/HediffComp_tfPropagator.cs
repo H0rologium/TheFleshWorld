@@ -11,7 +11,7 @@ namespace TheFlesh.CompProperties
         private static readonly IntRange FingerCount = new IntRange(0, 1);
         private static readonly IntRange BloodFilthCountRange = new IntRange(1, 2);
         private float totalBodyDamageTaken;
-        private const int SpawnDmgThreshHoldIncrements = 5;
+        private const int SpawnDmgThreshHoldIncrements = 25;
 
         #endregion
 
@@ -41,6 +41,7 @@ namespace TheFlesh.CompProperties
             Pawn spawnPawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(pawnType, faction, pawntext, null, true, false, false, false, true, 0f, false, false, false, false, false, false, false, false, false, 0f, 0f, null, 0f, null, null, null, null, null, null, null, null, null, null, null));
             GenSpawn.Spawn(spawnPawn, this.Pawn.PositionHeld, this.Pawn.MapHeld, WipeMode.VanishOrMoveAside);
             FleshbeastUtility.SpawnPawnAsFlyer(spawnPawn, this.Pawn.MapHeld, this.Pawn.PositionHeld, 2, true);
+            spawnPawn.health.RemoveAllHediffs();
             spawnPawn.health.AddHediff(InternalDefOf.tfDecayingFB, null, null, null);
             if (count > 0)
             {
