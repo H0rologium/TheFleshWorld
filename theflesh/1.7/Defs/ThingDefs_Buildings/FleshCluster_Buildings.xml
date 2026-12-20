@@ -50,10 +50,11 @@
         <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshmassCore</thingClass>
         <category>Building</category>
         <size>(4,4)</size>
+        <altitudeLayer>BuildingOnTop</altitudeLayer>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterCore</texPath>
             <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>2</drawSize>
+            <drawSize>(6,6)</drawSize>
         </graphicData>
         <tickerType>Rare</tickerType>
         <statBases>
@@ -90,11 +91,13 @@
         <description>A living mass of neural and olfactory sensors. Linking back to the core, this building acts as an additional way for the organism to observe its surroundings.</description>
         <category>Building</category>
         <thingClass>Building</thingClass>
+        <altitudeLayer>BuildingOnTop</altitudeLayer>
         <size>(1,1)</size>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterSensorNode</texPath>
             <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>1</drawSize>
+            <drawSize>(1,2)</drawSize>
+            <drawOffset>(0,0,0.5)</drawOffset>
         </graphicData>
         <tickerType>Normal</tickerType>
         <statBases>
@@ -125,12 +128,14 @@
         <description>A pillar of writing, twisted flesh. Many mouths line this mass, constantly letting out inhuman groans and cries. Very unnerving to listen to.</description>
         <category>Building</category>
         <thingClass>ThingWithComps</thingClass>
+        <altitudeLayer>BuildingOnTop</altitudeLayer>
         <tickerType>Normal</tickerType>
-        <size>(1,1)</size>
+        <size>(2,2)</size>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterShriekingPillar</texPath>
             <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>1</drawSize>
+            <drawSize>(2,3)</drawSize>
+            <drawOffset>(0,0,0.5)</drawOffset>
         </graphicData>
         <statBases>
             <Beauty>-20</Beauty>

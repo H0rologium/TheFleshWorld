@@ -269,10 +269,10 @@ namespace TheFlesh.FleshCluster
                 case 3:
                 case 4:
                 case MAX_TIER:
-                    Propagate_SpawnProtectiveWalls(this);
+                    Propagate_SpawnProtectiveWalls(this,true);
                     break;
                 case 0:
-                    Propagate_SpawnProtectiveWalls(this);
+                    Propagate_SpawnProtectiveWalls(this,true);
                     Propagate_DeterminePowerFromWealth();
                     break;
                 default:
@@ -412,7 +412,7 @@ namespace TheFlesh.FleshCluster
                 {
                     GenSpawn.Spawn(nxt,nearestViable,this.Map,WipeMode.VanishOrMoveAside);
                     Propagate_CreateEffectsForBuildingSpawn(nearestViable);
-                    if (curBuilding == ThingDefOf.FleshmassSpitter) Propagate_SpawnProtectiveWalls((Building)nxt);
+                    if (curBuilding == ThingDefOf.FleshmassSpitter || curBuilding == InternalDefOf.FleshClusterSensorNode) Propagate_SpawnProtectiveWalls((Building)nxt);
                 }
             }
         }
@@ -458,15 +458,39 @@ namespace TheFlesh.FleshCluster
             SoundDefOf.FleshmassBirth.PlayOneShot(new TargetInfo(pos,base.Map));
         }
 
-        private void Propagate_SpawnProtectiveWalls(Building defendSRC)
+        private void Propagate_SpawnProtectiveWalls(Building defendSRC, bool isCore = false)
         {
             IEnumerable<IntVec3> cells = GenAdj.CellsAdjacent8Way(defendSRC);
-            for (int celli = 0; celli < cells.Count(); celli++)
+            HashSet<IntVec3> firstLayer = new HashSet<IntVec3>();
+            // First layer
+            foreach (IntVec3 cell in cells)
             {
-                IntVec3 nxtCell = cells.ElementAt(celli);
-                if (!Propagate_IsValidCellToPropagateTo(nxtCell)) continue;
-                ThingDef fleshMass = ThingDefOf.Fleshmass;
-                GenSpawn.Spawn(fleshMass,nxtCell,defendSRC.Map,WipeMode.VanishOrMoveAside);
+                if (!Propagate_IsValidCellToPropagateTo(cell)) continue;
+                firstLayer.Add(cell);
+                GenSpawn.Spawn(ThingDefOf.Fleshmass,cell,defendSRC.Map,WipeMode.VanishOrMoveAside);
+            }
+            // Extra layer if core
+            if (isCore)
+            {
+                HashSet<IntVec3> secondLayer = new HashSet<IntVec3>();
+                foreach (IntVec3 cell in firstLayer)
+                {
+                    for (int x = -1; x <= 1; x++)
+                    {
+                        for (int z = -1; z <= 1; z++)
+                        {
+                            if (x == 0 && z == 0) continue;
+                            IntVec3 adjacent = new IntVec3(cell.x + x,0,cell.z + z);
+                            if (firstLayer.Contains(adjacent) || !Propagate_IsValidCellToPropagateTo(adjacent)) continue;
+                            if (defendSRC.Map.thingGrid.ThingsListAt(adjacent).Any(t => t.def == ThingDefOf.Fleshmass)) continue;
+                            secondLayer.Add(adjacent);
+                        }
+                    }
+                }
+                foreach (IntVec3 cell in secondLayer)
+                {
+                    GenSpawn.Spawn(ThingDefOf.Fleshmass,cell,defendSRC.Map,WipeMode.VanishOrMoveAside);
+                }
             }
             Propagate_CreateEffectsForBuildingSpawn(defendSRC.Position,40);
         }

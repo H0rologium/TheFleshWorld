@@ -14,14 +14,15 @@ namespace TheFlesh.FleshCluster
         {
             this.cachedCore = FindCoreBuilding();
             this.deactivated = this.cachedCore == null;
-            this.nextSpawnTicks = (this.deactivated) ? -60000 : 60000-(cachedCore.FleshCoreTier * 5000);
+            if (!this.deactivated) this.nextSpawnTicks = (this.deactivated) ? -60000 : 60000-(this.cachedCore.FleshCoreTier * 5000);
             
         }
 
         private tfBuilding_FleshmassCore? FindCoreBuilding()
         {
-            return (tfBuilding_FleshmassCore)base.parent.Map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.tfFleshClusterCore).First();
+            return (tfBuilding_FleshmassCore)base.parent.Map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.tfFleshClusterCore).OfType<tfBuilding_FleshmassCore>().FirstOrDefault();
         }
+               
 
         public override string CompInspectStringExtra()
         {
@@ -42,8 +43,7 @@ namespace TheFlesh.FleshCluster
             base.PostSpawnSetup(respawningAfterLoad);
             if (respawningAfterLoad)
             {
-                this.cachedCore = FindCoreBuilding();
-                this.deactivated = this.cachedCore == null;
+                this.cachedCore = null;
             }
             else
             {
@@ -54,6 +54,7 @@ namespace TheFlesh.FleshCluster
 
         public override void CompTickRare()
         {
+            if (this.cachedCore == null && !this.deactivated) this.cachedCore = FindCoreBuilding();
             base.CompTickRare();
             if (this.nextSpawnTicks <= -60000 || this.deactivated) return;
             this.nextSpawnTicks -= 250;
