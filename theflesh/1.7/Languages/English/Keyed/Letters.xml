@@ -15,6 +15,8 @@
     <AnimalInfectMessage>Something is out there...</AnimalInfectMessage>
     <ColonistInfectLabel>Colonist Infected</ColonistInfectLabel>
     <ColonistInfectText>While out and about, {0} took a deep breath... and gagged. A thin, almost imperceptible strand of airborne matter was accidentally inhaled!\n\n{0} can already feel a strange illness developing in their body. They should see a doctor, and soon.</ColonistInfectText>
+    <LetterLabelThrumboPassesSurprise>Rare thrumbos</LetterLabelThrumboPassesSurprise>
+    <LetterThrumboPassesSurprise>A small herd of thrumbos have wandered into the area.\n\nPeaceful by nature, these rare creatures are extremely dangerous when confronted. Some traders are willing to pay a lot of money for their precious leather and horn.\n\nThrumbos will leave the area in a few days.</LetterThrumboPassesSurprise>
     <SingleVisitorArrivesFleshprise>{PAWN_titleIndef} from {1} is visiting the colony.\n\n{PAWN_pronoun} is named {PAWN_nameFull}.</SingleVisitorArrivesFleshprise>
     <GroupVisitorsArriveFleshprise>A group from {0} are visiting the colony.</GroupVisitorsArriveFleshprise>
     <FleshMindReveal>A Flesh Mind has appeared!</FleshMindReveal>
@@ -51,6 +53,7 @@
     <TFClusterConsumeShell>The massive organism has deflected the shell away from itself!</TFClusterConsumeShell>
     <TFClusterGestatorReproduced>A gestator has created more fleshbeasts from the massive organism!</TFClusterGestatorReproduced>
     <TFClusterSensorRadiusLabel>Detection radius</TFClusterSensorRadiusLabel>
+    <TFClusterSteleBuffRadiusLabel>Blessing entities within {0} tiles.</TFClusterSteleBuffRadiusLabel>
 
     <TFMS_RESTART>Requires a Game Restart to Apply Changes.\n\n</TFMS_RESTART>
     <TFMS_Fingers>Fingerspikes will not be infected with twisted mechanites if this is disabled</TFMS_Fingers>

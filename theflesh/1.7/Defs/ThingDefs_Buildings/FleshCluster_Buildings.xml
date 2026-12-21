@@ -162,10 +162,11 @@
         <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshClusterGestator</thingClass>
         <size>(2,2)</size>
         <tickerType>Rare</tickerType>
+        <altitudeLayer>BuildingOnTop</altitudeLayer>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterGestator</texPath>
             <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>1</drawSize>
+            <drawSize>(2,2)</drawSize>
         </graphicData>
         <statBases>
             <Beauty>-70</Beauty>
@@ -188,15 +189,16 @@
     <ThingDef ParentName="FleshCoreBuildingBase">
         <defName>FleshClusterStele</defName>
         <label>Living Steele</label>
-        <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. The smaller creatures will split apart when this building is destroyed.</description>
+        <description>This protrusion is an amalgamation of smaller fleshbeasts fused into one horrifying monument. Its mere presence scatters twisted mechanites into the air, providing buffs to nearby fleshbeasts. The smaller creatures will split apart when this building is destroyed.</description>
         <category>Building</category>
+        <altitudeLayer>BuildingOnTop</altitudeLayer>
         <thingClass>TheFlesh.FleshCluster.tfBuilding_FleshClusterStele</thingClass>
         <tickerType>Rare</tickerType>
-        <size>(4,4)</size>
+        <size>(3,3)</size>
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterStele</texPath>
             <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>1</drawSize>
+            <drawSize>(3,3)</drawSize>
         </graphicData>
         <statBases>
             <Beauty>-50</Beauty>
@@ -214,7 +216,10 @@
                 <ticksPerHeal>2500</ticksPerHeal>
             </li>
             <li Class="TheFlesh.CompProperties.CompProperties_CatchShells">
-                <lookRadius>12</lookRadius>
+                <lookRadius>8</lookRadius>
+            </li>
+            <li Class="TheFlesh.CompProperties.CompProperties_SteleSower">
+                <lookRadius>6</lookRadius>
             </li>
         </comps>
     </ThingDef>
@@ -229,7 +234,7 @@
         <graphicData>
             <texPath>Things/Building/FleshCluster/ClusterIntestine</texPath>
             <graphicClass>Graphic_Single</graphicClass>
-            <drawSize>1</drawSize>
+            <drawSize>(2,2)</drawSize>
         </graphicData>
         <statBases>
             <Beauty>-20</Beauty>

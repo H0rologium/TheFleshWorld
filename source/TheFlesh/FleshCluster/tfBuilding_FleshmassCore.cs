@@ -3,6 +3,7 @@ using RimWorld.Planet;
 using System.Text;
 using Verse;
 using Verse.AI.Group;
+using Verse.Noise;
 using Verse.Sound;
 
 namespace TheFlesh.FleshCluster
@@ -90,7 +91,7 @@ namespace TheFlesh.FleshCluster
                 Afflict_Callbacks afflictions = forceRaidResult ? Afflict_HordeRaids : Afflict_Animal;
                 if (!forceRaidResult)
                 {
-                    afflictions += Afflict_BurstTrees;
+                    afflictions += Afflict_BurstTrees_Sub;
                     afflictions += Afflict_WildMenInfected;
                     afflictions += Afflict_PsychicUnease;
                     afflictions += Afflict_HordeRaids;
@@ -116,13 +117,17 @@ namespace TheFlesh.FleshCluster
                 animal.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.Manhunter);
             }
 
-            private static void Afflict_BurstTrees(Map map, int tier)
+            private static void Afflict_BurstTrees_Sub(Map map, int tier)
             {
-                List<Thing> trees = map.listerThings.ThingsOfDef(ThingDefOf.Plant_TreeHarbinger);
-                if (trees.Count == 0) return;
-                Find.LetterStack.ReceiveLetter("TFClusterTreeBurstLabel".Translate(), "TFClusterTreeBurstText".Translate(),trees.Count >= 5 ? LetterDefOf.ThreatBig : LetterDefOf.ThreatSmall,null,0,true);
-                foreach (Thing tree in trees)
+                Afflict_BurstTrees(map, tier, false);
+            }
+
+            private static void Afflict_BurstTrees(Map map, int tier, bool isRecursion = false)
+            {
+                if (isRecursion)
                 {
+                    if (AllHarbingerTreesOnMap(map).Count == 0) return;
+                    Thing tree = AllHarbingerTreesOnMap(map).First();
                     FilthMaker.TryMakeFilth(tree.PositionHeld, map, ThingDefOf.Filth_TwistedFlesh, 15, FilthSourceFlags.Unnatural, true);
                     SoundDefOf.FleshmassBirth.PlayOneShot(new TargetInfo(tree.PositionHeld, map));
                     Thing treeLoot = ThingMaker.MakeThing(ThingDefOf.Bioferrite);
@@ -133,8 +138,18 @@ namespace TheFlesh.FleshCluster
                     Thing nxt = ThingMaker.MakeThing(InternalDefOf.FleshClusterShriekingPillar);
                     nxt.SetFaction(Faction.OfEntities);
                     GenSpawn.Spawn(nxt, treePos, map, WipeMode.Vanish);
+                    Afflict_BurstTrees(map, tier, true);
+                }
+                else
+                {
+                    List<Thing> trees = AllHarbingerTreesOnMap(map);
+                    if (trees.Count == 0) return;
+                    Find.LetterStack.ReceiveLetter("TFClusterTreeBurstLabel".Translate(), "TFClusterTreeBurstText".Translate(), trees.Count >= 5 ? LetterDefOf.ThreatBig : LetterDefOf.ThreatSmall, null, 0, true);
+                    Afflict_BurstTrees(map, tier, true);
                 }
             }
+
+            private static List<Thing> AllHarbingerTreesOnMap(Map m) => m.listerThings.ThingsOfDef(ThingDefOf.Plant_TreeHarbinger);
 
             private static void Afflict_WildMenInfected(Map map, int tier)
             {
@@ -162,7 +177,8 @@ namespace TheFlesh.FleshCluster
                         FleshbeastUtility.TryGiveMutation(result, HediffDefOf.FleshmassLung);
                         bloodHediff = result.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
                         if (bloodHediff != null) result.health.RemoveHediff(bloodHediff);
-                        TheFleshTools.TryInfectPawn(result);
+                        Hediff h = TheFleshTools.TryInfectPawn(result);
+                        h.Tended(0.01f,0.02f);
                         TheFleshTools.TryAddSeverity(result, 0.8f);
                     }
                     Messages.Message("TFClusterWildWander".Translate(), MessageTypeDefOf.NegativeEvent, true);
@@ -408,7 +424,9 @@ namespace TheFlesh.FleshCluster
                 nxt.SetFaction(Faction.OfEntities);
                 IntVec3 coreCell = this.Position;
                 IntVec3 nearestViable;
-                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier) + this.propagationSpawnsThisTier), ((IntVec3 c) => Propagate_IsValidCellToPropagateTo(c)),out nearestViable))
+                if (CellFinder.TryFindRandomCellNear(coreCell,this.Map,((PROP_BUILDING_SPAWNRADIUS_MULT*this.FleshCoreTier) +
+                    this.propagationSpawnsThisTier), 
+                    ((IntVec3 c) => Propagate_IsValidCellToPropagateTo(c) && GenSpawn.CanSpawnAt(nxt.def,c,this.Map)),out nearestViable))
                 {
                     GenSpawn.Spawn(nxt,nearestViable,this.Map,WipeMode.VanishOrMoveAside);
                     Propagate_CreateEffectsForBuildingSpawn(nearestViable);
@@ -426,7 +444,7 @@ namespace TheFlesh.FleshCluster
         {
             PawnFlyer flyer = new PawnFlyer();
             List<PawnKindDef> spawnPawns = pawns.ToList();
-            List<Building> potentialSpawnPoints = TheFleshTools.FindValidSpawnBuildings(base.Map);
+            List<Building> potentialSpawnPoints = TheFleshTools.FindValidSpawnBuildings(base.Map).Where((Building b) => b.Position.InBounds(base.Map)).ToList();
             int pawnCountToSpawn = pawns.Length;
             while (pawnCountToSpawn > 0)
             {

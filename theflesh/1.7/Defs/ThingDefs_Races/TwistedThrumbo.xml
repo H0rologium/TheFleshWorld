@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef ParentName="BaseFleshbeast">
+    <defName>tfTwistedThrumbo</defName>
+    <label>Twisted Thrumbo</label>
+    <description>A gigantic, graceful creature of unknown origin. The thrumbo is gentle by nature, but extremely dangerous when enraged.\n\nThis Thrumbo has met an unfortunate fate after becoming infected with twisted mechanites. The unique biology of the Thrumbo reshaped it into this mockery of nature instead of just a newborn. Be wary.</description>
+    <statBases>
+      <MoveSpeed>6</MoveSpeed>
+      <MinimumContainmentStrength>170</MinimumContainmentStrength>
+      <ComfyTemperatureMin>-85</ComfyTemperatureMin>
+      <ComfyTemperatureMax>60</ComfyTemperatureMax>
+      <ArmorRating_Sharp>0.50</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.40</ArmorRating_Heat>
+    </statBases>
+    <uiIconScale>1.75</uiIconScale>
+    <tools>
+      <li>
+        <label>horn</label>
+        <capacities>
+          <li>Scratch</li>
+          <li>Stab</li>
+        </capacities>
+        <power>30</power>
+        <cooldownTime>1.8</cooldownTime>
+        <linkedBodyPartsGroup>HornAttackTool</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>29</power>
+        <cooldownTime>2.6</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+        <chanceFactor>0.7</chanceFactor>
+      </li>
+      <li>
+        <label>left foot</label>
+        <labelNoLocation>foot</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>1.5</cooldownTime>
+        <linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right foot</label>
+        <labelNoLocation>foot</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>1.5</cooldownTime>
+        <linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>1.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+    <race>
+        <canBecomeShambler>false</canBecomeShambler>
+        <body>QuadrupedAnimalWithHoovesAndHorn</body>
+        <herdMigrationAllowed>false</herdMigrationAllowed>
+        <baseBodySize>4</baseBodySize>
+        <baseHealthScale>8.0</baseHealthScale>
+        <lifeExpectancy>220</lifeExpectancy>
+        <lifeStageAges>
+            <li>
+            <def>AnimalAdult</def>
+            <soundCall>Pawn_Thrumbo_Call</soundCall>
+            <soundAngry>Pawn_Thrumbo_Angry</soundAngry>
+            <soundWounded>Pawn_Thrumbo_Pain</soundWounded>
+            <soundDeath>Pawn_Thrumbo_Death</soundDeath>
+            </li>
+        </lifeStageAges>
+        <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+        <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+        <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+        <soundEating>Herbivore_Eat</soundEating>
+        <headPosPerRotation>
+            <li>(0.0, 0, 0.36)</li>
+            <li>(0.11, 0, 0.29)</li>
+            <li>(0, 0, 0.25)</li>
+            <li>(-0.11, 0, 0.29)</li>
+        </headPosPerRotation>
+    </race>
+    <comps>
+        <li Class="CompProperties_AttachPoints">
+            <points>
+            <li>
+                <offset>(-.81, 0, .81)</offset>
+                <type>PlatformRestraint0</type>
+            </li>
+            <li>
+                <offset>(.81, 0, .81)</offset>
+                <type>PlatformRestraint1</type>
+            </li>
+            <li>
+                <offset>(.81, 0, -.81)</offset>
+                <type>PlatformRestraint2</type>
+            </li>
+            <li>
+                <offset>(-.81, 0, -.81)</offset>
+                <type>PlatformRestraint3</type>
+            </li>
+            </points>
+        </li>
+        <li Class="CompProperties_Studiable">
+            <frequencyTicks>16000</frequencyTicks>
+            <knowledgeCategory>Advanced</knowledgeCategory>
+            <anomalyKnowledge>2</anomalyKnowledge>
+            <minMonolithLevelForStudy>1</minMonolithLevelForStudy>
+            <requiresHoldingPlatform>true</requiresHoldingPlatform>
+        </li>
+        <li Class="CompProperties_ProducesBioferrite">
+            <bioferriteDensity>10</bioferriteDensity>
+        </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

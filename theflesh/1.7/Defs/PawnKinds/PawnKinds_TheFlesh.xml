@@ -20,7 +20,7 @@
         <bodyGraphicData>
           <texPath>Things/Pawn/Fleshybeast/bloater</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3</drawSize>
+          <drawSize>2</drawSize>
         </bodyGraphicData>
       </li>
     </lifeStages>
@@ -150,6 +150,37 @@
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Fleshybeast/fleshhulk</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <startingHediffs>
+      <li>
+        <def>tfInfection_entity</def>
+      </li>
+    </startingHediffs>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="BaseFleshbeastKind">
+    <defName>tfTwistedThrumbo</defName>
+    <label>Twisted Thrumbo</label>
+    <race>tfTwistedThrumbo</race>
+    <forceDeathOnDowned>false</forceDeathOnDowned>
+    <overrideDeathOnDownedChance>0.85</overrideDeathOnDownedChance>
+    <combatPower>120</combatPower>
+    <isBoss>false</isBoss>
+    <allowOldAgeInjuries>false</allowOldAgeInjuries>
+    <immuneToGameConditionEffects>false</immuneToGameConditionEffects>
+    <preventIdeo>true</preventIdeo>
+    <canStrip>false</canStrip>
+    <immuneToTraps>true</immuneToTraps>
+    <collidesWithPawns>true</collidesWithPawns>
+    <ignoresPainShock>false</ignoresPainShock>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Fleshybeast/twistedThrumbo</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3</drawSize>
         </bodyGraphicData>

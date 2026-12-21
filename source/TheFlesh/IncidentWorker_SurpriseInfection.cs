@@ -12,6 +12,7 @@ namespace TheFlesh
             {
                 return false;
             }
+            if (!Rand.Chance(TheFlesh.settings.surpriseextrachance._Value)) return false;
             Map map = (Map)parms.target;
             return (map != null);
         }

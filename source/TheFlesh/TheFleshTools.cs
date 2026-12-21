@@ -26,8 +26,18 @@ namespace TheFlesh
         {
             List<Building> results = map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.FleshClusterIntestinalBuilding)
                 .Concat(map.listerBuildings.AllBuildingsNonColonistOfDef(InternalDefOf.tfFleshClusterCore))
-                .Where(b => b.Spawned && b.Map == map).ToList();
+                .Where(b => b.Spawned && b.Map == map && b.Position.InBounds(b.Map)).ToList();
             return results;
+        }
+
+        public static PawnKindDef GetReshapedPawnKindFor(Pawn p)
+        {
+            PawnKindDef result;
+
+            result = (p.kindDef == PawnKindDef.Named("Boomalope")) ? InternalDefOf.tfBloater : InternalDefOf.tfNewborn;
+            if (ModsConfig.BiotechActive) result = p.kindDef == PawnKindDef.Named("Toxalope") ? InternalDefOf.tfBloater : result;
+            result = (p.kindDef == PawnKindDef.Named("Thrumbo")) ? InternalDefOf.tfTwistedThrumbo : result;
+            return result;
         }
 
         #endregion
@@ -35,6 +45,7 @@ namespace TheFlesh
         #region Checks
         public static bool isInfectible(Pawn victim)
         {
+            if (ModsConfig.OdysseyActive) if (victim.kindDef == PawnKindDef.Named("AlphaThrumbo")) return false;
             Hediff hasHediff = victim.health.hediffSet.GetFirstHediffOfDef(InternalDefOf.tfMechanitePurgerAdv);
             Hediff hasEntityHediff = victim.health.hediffSet.GetFirstHediffOfDef(InternalDefOf.tfInfection_entity);
             RaceProperties rProps = victim.RaceProps;

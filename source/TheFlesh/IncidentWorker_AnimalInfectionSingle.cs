@@ -14,6 +14,7 @@ namespace TheFlesh
             {
                 return false;
             }
+            if (!Rand.Chance(TheFlesh.settings.surpriseextrachance._Value)) return false;
             Map map = (Map)parms.target;
             Pawn pawn;
             return map.mapPawns.AllPawnsSpawned.Count > 0;

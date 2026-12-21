@@ -41,6 +41,7 @@ namespace TheFlesh
         public static PawnKindDef tfPolymeri;
         public static PawnKindDef tfFleshHulk;
         public static PawnKindDef tfSpiker;
+        public static PawnKindDef tfTwistedThrumbo;
 
         public static GameConditionDef GCFleshDayBreak;
         public static GameConditionDef FleshDayBreak_Onset;

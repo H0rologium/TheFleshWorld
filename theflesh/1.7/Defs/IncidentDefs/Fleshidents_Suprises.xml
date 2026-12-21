@@ -33,4 +33,16 @@
         <requireColonistsPresent>True</requireColonistsPresent>
     </IncidentDef>
 
+    <IncidentDef>
+        <defName>tfFakeThrumboPasses</defName>
+        <label>thrumbos pass</label>
+        <category>Misc</category>
+        <targetTags>
+            <li>Map_PlayerHome</li>
+        </targetTags>
+        <workerClass>TheFlesh.IncidentWorker_tfFakeThrumboPasses</workerClass>
+        <baseChance>0.4</baseChance>
+        <minRefireDays>18</minRefireDays>
+    </IncidentDef>
+
 </Defs>

@@ -3,18 +3,18 @@
     <ThingDef ParentName="BaseFleshbeast">
         <defName>tfBloater</defName>
         <label>flesh bloater</label>
-        <description>What do you get when the flesh infects a gorehulk? A horrid oozing mound of flesh, all controlled by a linked nervous system. This creature doesn't hurt a lot until it dies, where it explodes into a mess.</description>
+        <description>What do you get when the flesh infects a boomalope? A horrid oozing mound of flesh. When a boomalope is restructured, the chemfuel pustules on the body are twisted to produce acid instead of chemfuel. Make sure you step back from this thing when it dies!</description>
         <statBases>
-        <MoveSpeed>2.9</MoveSpeed>
-        <MinimumContainmentStrength>100</MinimumContainmentStrength>
-        <ToxicResistance>0.5</ToxicResistance>
-        <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
-        <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+            <MoveSpeed>2.6</MoveSpeed>
+            <MinimumContainmentStrength>100</MinimumContainmentStrength>
+            <ToxicResistance>0.5</ToxicResistance>
+            <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
         </statBases>
         <uiIconPath>Things/Pawn/Fleshybeast/bloater_menuicon</uiIconPath>
         <race>
             <body>tfBloaterBody</body>
-            <baseBodySize>4</baseBodySize>
+            <baseBodySize>3</baseBodySize>
             <baseHealthScale>2.67</baseHealthScale>
             <lifeExpectancy>15</lifeExpectancy>
             <soundMoving>Pawn_Fleshbeast_Bulbfreak_Moving</soundMoving>

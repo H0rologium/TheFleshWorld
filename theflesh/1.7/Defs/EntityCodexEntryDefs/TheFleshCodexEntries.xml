@@ -4,7 +4,7 @@
     <EntityCodexEntryDef>
         <defName>tfCodexBloater</defName>
         <label>bloaters</label>
-        <description>A further mutation of fleshbeasts, bloaters release stored mechanites in an acidic explosion on death. Stay well away from them if possible.</description>
+        <description>A twisted recreation of boomalopes. Bloaters release stored mechanites in an acidic explosion on death. Stay well away from them if possible.</description>
         <uiIconPath>UI/CodexIcons/bloaterCodexIcon</uiIconPath>
         <category>Basic</category>
         <linkedThings>

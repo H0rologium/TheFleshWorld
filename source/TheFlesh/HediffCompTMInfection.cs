@@ -19,7 +19,7 @@ namespace TheFlesh
         {
             if (parent.pawn == null) return;
             if (!parent.pawn.Spawned || parent.FullyImmune() || (parent.Severity < RESHAPING_THRESHOLD) || parent.pawn.HasDeathRefusalOrResurrecting) return;
-            Pawn offspring = PawnGenerator.GeneratePawn(InternalDefOf.tfNewborn,Faction.OfHoraxCult,null);
+            Pawn offspring = PawnGenerator.GeneratePawn(TheFleshTools.GetReshapedPawnKindFor(parent.pawn),Faction.OfHoraxCult,null);
             GenSpawn.Spawn(offspring, CellFinder.StandableCellNear(parent.pawn.Position, parent.pawn.Map, 2f), parent.pawn.Map);
             FilthMaker.TryMakeFilth(parent.pawn.Position, parent.pawn.Map, ThingDefOf.Filth_Blood,count:30);
             SoundDefOf.FleshmassBirth.PlayOneShot(offspring);
