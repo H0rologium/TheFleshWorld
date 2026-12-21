@@ -23,20 +23,28 @@ namespace TheFlesh
             if (GenLocalDate.HourFloat(this.gameConditionManager.ownerMap) == 18.0f) Messages.Message("TwistedSunNightfall".Translate(), MessageTypeDefOf.NeutralEvent, false);
             if (GenLocalDate.HourFloat(this.gameConditionManager.ownerMap) == 3.0f) Messages.Message("TwistedSunMorning".Translate(), MessageTypeDefOf.ThreatBig, false);
 
-
+            
             if (!(Find.TickManager.TicksGame % 250 == 0) || !TheFleshTools.isDaytime(GenLocalDate.HourFloat(this.gameConditionManager.ownerMap))) return;
             foreach (Map map in base.AffectedMaps)
             {
-                foreach (Pawn v in map.mapPawns.AllPawnsSpawned.Where((Pawn v) => !v.Position.Roofed(map) && TheFleshTools.isInfectible(v)))
+                List<Pawn> pawnS = GetPossiblePawns(map);
+                //Needs a new collection each iteration as enumerable elements can be modified by the time it loops again, causing errors
+                while (pawnS.Count() > 0)
                 {
-                    if (TheFleshTools.isInfected(v, true)) { buffEntity(v); continue; }
-                    if (v.Dead) continue;
-                    Hediff iln = TheFleshTools.TryInfectPawn(v);
-                    TheFleshTools.TryAddSeverity(v, SEVERITY_PER_BLAST);
+                    Pawn? nxtPawn = pawnS.PopFront();
+                    if (!(nxtPawn == null))
+                    {
+                        if (TheFleshTools.isInfected(nxtPawn, true)) { buffEntity(nxtPawn); continue; }
+                        if (nxtPawn.Dead) continue;
+                        Hediff iln = TheFleshTools.TryInfectPawn(nxtPawn);
+                        TheFleshTools.TryAddSeverity(nxtPawn, SEVERITY_PER_BLAST);
+                    }
+                    pawnS = GetPossiblePawns(map);
                 }
             }
         }
 
+        private List<Pawn> GetPossiblePawns(Map map) => map.mapPawns.AllPawnsSpawned.Where((Pawn v) => !v.Position.Roofed(map) && TheFleshTools.isInfectible(v)).ToList();
 
         private void buffEntity(Pawn entity)
         {
