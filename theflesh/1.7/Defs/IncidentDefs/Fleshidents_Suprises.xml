@@ -41,7 +41,8 @@
             <li>Map_PlayerHome</li>
         </targetTags>
         <workerClass>TheFlesh.IncidentWorker_tfFakeThrumboPasses</workerClass>
-        <baseChance>0.4</baseChance>
+        <baseChance>0.1</baseChance>
+        <minAnomalyThreatLevel>2</minAnomalyThreatLevel>
         <minRefireDays>18</minRefireDays>
     </IncidentDef>
 
